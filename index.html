@@ -86,9 +86,15 @@
 
     [hidden] { display: none !important; }
     .home-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 8vw, 8rem); padding-block: clamp(4.5rem, 11vw, 9.5rem); }
-    .home-intro { display: grid; gap: 1.35rem; align-content: start; }
+    .home-intro {
+      --summary-indent: clamp(.85rem, 1.4vw, 1.5rem);
+      display: grid;
+      gap: 1.35rem;
+      align-content: start;
+    }
     .home-intro h1 { font-size: clamp(2.15rem, 3.25vw, 3.4rem); letter-spacing: -.045em; }
     .home-intro p { max-width: 34em; }
+    .home-intro > p, .home-summary dd { margin-inline-start: var(--summary-indent); }
     .home-summary { display: grid; gap: .85rem; }
     .home-summary > div { padding-top: .75rem; border-top: 1px solid var(--line); }
     .home-summary dt { margin-bottom: .2rem; font-weight: 650; }
