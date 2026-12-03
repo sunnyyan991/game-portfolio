@@ -1,26 +1,236 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Xuqing Yan | Game Portfolio</title>
+  <meta name="description" content="严旭晴的游戏作品集，收录游戏系统设计、独立游戏开发、发行与本地化项目。">
+  <title>严旭晴 Xuqing Yan · 游戏作品集</title>
+  <script>
+    try {
+      if (localStorage.getItem('game-portfolio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
   <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #171525; color: #f7f3ff; }
-    body { margin: 0; }
-    main { max-width: 46rem; margin-inline: auto; padding: clamp(4rem, 14vh, 10rem) 1.5rem; }
-    h1 { margin: .25em 0; font-size: clamp(2.8rem, 9vw, 5rem); line-height: 1.02; letter-spacing: -.05em; }
-    p { max-width: 42ch; line-height: 1.65; }
-    a { color: #ddc7ff; text-underline-offset: .25em; }
-    .name { color: #ddc7ff; }
+    :root {
+      color-scheme: dark;
+      --background: #222222;
+      --surface: #2b2b2b;
+      --text: #f5f5f4;
+      --muted: #bdbdbb;
+      --line: #565654;
+      --strong-line: #a4a4a1;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --background: #ffffff;
+      --surface: #f1f1f1;
+      --text: #151515;
+      --muted: #595959;
+      --line: #d3d3d3;
+      --strong-line: #747474;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.7 "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.6rem); font-weight: 650; letter-spacing: -.075em; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.8rem); font-weight: 650; letter-spacing: -.045em; }
+    h3 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.02em; }
+    a { color: inherit; text-underline-offset: .24em; }
+    a:hover, button:hover { color: var(--muted); }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .wrap { width: min(100% - clamp(2.5rem, 9vw, 10rem), 75rem); margin-inline: auto; }
+    .site-header, .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+    .site-header { padding-block: 1.6rem; border-bottom: 1px solid var(--line); }
+    .wordmark { font-weight: 700; text-decoration: none; letter-spacing: .02em; }
+    .site-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    .site-header nav a { text-decoration: none; }
+    .site-header nav a:hover { text-decoration: underline; }
+    #theme-toggle {
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: .5rem .85rem;
+      min-height: 2.75rem;
+      font: inherit;
+      font-size: .875rem;
+      cursor: pointer;
+    }
+    #theme-toggle:hover { border-color: var(--strong-line); }
+    .hero, .section { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 8vw, 8rem); }
+    .hero { padding-block: clamp(5rem, 13vw, 11rem) clamp(4.5rem, 10vw, 8rem); align-items: center; }
+    .role { margin-top: 1.35rem; font-size: clamp(1.05rem, 2vw, 1.38rem); }
+    .intro { padding: clamp(1.4rem, 4vw, 2.75rem); background: var(--surface); border-bottom: 1px solid var(--strong-line); }
+    .intro p + p { margin-top: .9rem; }
+    .links { display: flex; gap: .6rem 1.3rem; flex-wrap: wrap; }
+    .section { padding-block: clamp(2.4rem, 7vw, 5.2rem); border-top: 1px solid var(--line); scroll-margin-top: 1.25rem; }
+    .entries > * + * { margin-top: 1.55rem; padding-top: 1.55rem; border-top: 1px solid var(--line); }
+    .entry { display: grid; gap: .55rem; }
+    .entry ul { margin: .15rem 0 0; padding-inline-start: 1.2rem; }
+    .entry li + li { margin-top: .5rem; }
+    .meta, .muted, .site-footer { color: var(--muted); }
+    .meta { font-size: .9rem; }
+    .feature { padding: clamp(1rem, 3vw, 1.75rem); background: var(--surface); border-bottom: 1px solid var(--strong-line); }
+    .skills > div { display: grid; grid-template-columns: minmax(5rem, .3fr) minmax(0, 1fr); gap: .3rem 1rem; }
+    .skills dt { font-weight: 650; }
+    .site-footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2rem; }
+    @media (max-width: 46rem) {
+      .hero, .section { grid-template-columns: 1fr; }
+      .site-header { align-items: flex-start; flex-direction: column; }
+      .hero { padding-block: 3.75rem; }
+    }
+    @media (max-width: 25rem) {
+      .skills > div { grid-template-columns: 1fr; }
+      .site-header nav { gap: .5rem 1rem; }
+    }
   </style>
 </head>
-<body>
-  <main>
-    <p class="name">Xuqing Yan</p>
-    <h1>Game Portfolio</h1>
-    <p>Game design, indie publishing, and localization.</p>
-    <p>Portfolio in progress. Ann’s Parlor is the first project in the lineup.</p>
-    <p><a href="https://steamcommunity.com/id/guoza/">Steam profile</a></p>
+<body id="top">
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top">XUQING YAN</a>
+    <nav aria-label="页面导航">
+      <a href="#projects">项目</a>
+      <a href="#experience">经历</a>
+      <a href="#education">教育</a>
+      <a href="#skills">技能</a>
+      <button id="theme-toggle" type="button" aria-pressed="false" hidden>日间模式</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>严旭晴</h1>
+        <p class="role">游戏设计师 · 独立游戏开发</p>
+      </div>
+      <div class="intro">
+        <p>有 6 年以上游戏设计经验，做过手游系统策划、直播互动游戏原型、独立游戏开发与发行，也参与过游戏本地化上线。</p>
+        <p class="muted">目前在阿尔托大学攻读游戏设计硕士，关注游戏开发中的 AI 工具与工作流。</p>
+        <p class="links"><a href="#projects">查看项目</a><a href="https://steamcommunity.com/id/guoza/">Steam 主页</a></p>
+      </div>
+    </div>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">精选项目</h2>
+      <div class="entries">
+        <article class="entry feature">
+          <h3 lang="en">Ann’s Parlor</h3>
+          <p>近期上线 Steam 的独立游戏。</p>
+        </article>
+        <article class="entry">
+          <h3>降妖散记</h3>
+          <p class="meta">游戏设计与开发 · 卡组构筑 Roguelike</p>
+          <p>五人团队开发的国风卡组构筑游戏，Steam 销量超过 80,000 份。我设计了幼龙角色「小雨」的牌组，用远古龙牌与法术牌组之间的切换表现角色特性。</p>
+          <p><a href="https://store.steampowered.com/app/1915510/">Steam 商店页</a></p>
+        </article>
+        <article class="entry">
+          <h3>蜥武士奇谭</h3>
+          <p class="meta">制作人 · 主设计师 · 2.5D 叙事冒险</p>
+          <p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带领一支以非设计背景成员为主的团队，在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p>
+        </article>
+        <article class="entry">
+          <h3 lang="en">Stellar Aquarium</h3>
+          <p class="meta">游戏设计 · 桌游</p>
+          <p>一款区域放置策略卡牌游戏。玩家收集鱼类、策划展览，并通过摆放决策获取积分。</p>
+        </article>
+        <article class="entry">
+          <h3 lang="en">Comet</h3>
+          <p class="meta">主美 · 游戏设计 · 毕业设计</p>
+          <p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">工作经历</h2>
+      <div class="entries">
+        <article class="entry">
+          <h3>椰岛游戏 · 江南百景图</h3>
+          <p class="meta">游戏系统策划 · 上海 · 2023.07–2025.02</p>
+          <ul>
+            <li>主导宁波府版本（v3.2.0）的自由搭建栈桥与商船贸易系统。版本活跃度与收益提升 30%，活跃度达到年度最高。</li>
+            <li>设计白雪镇新春游园会（v3.0.2）的每日玩法，并主导温泉白雪镇（v3.3.0）的温泉系统与春节版本内容。</li>
+            <li>优化公告和每日任务系统，将日常内容更新流程化，并建立项目文档与 UI/UX 规范。</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>MoGames · 降妖散记</h3>
+          <p class="meta">独立游戏开发 · 上海 · 2023.01–2023.06</p>
+          <ul>
+            <li>负责角色牌组、UI/UX、Spine 动画、角色特效、音效和游戏本地化。</li>
+            <li>参与发行，制作宣传物料并联络内容创作者。</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>哔哩哔哩</h3>
+          <p class="meta">游戏创新产品策划与本地化策划 · 上海 · 2021.03–2022.12</p>
+          <ul>
+            <li>推动弹幕互动游戏、云游戏等直播互动项目，带领小团队在数周内完成原型，其中有项目周收入超过 5 万。</li>
+            <li>负责《闪耀！优俊少女》《机甲爱丽丝》的本地化版本内容，对接运营、研发与 QA，推动内容上线。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">教育背景</h2>
+      <div class="entries">
+        <article class="entry">
+          <h3>阿尔托大学</h3>
+          <p class="meta">游戏设计硕士 · 芬兰埃斯波 · 2026–2028（预计）</p>
+          <p>游戏设计与开发、游戏与 AI、项目实践。</p>
+        </article>
+        <article class="entry">
+          <h3>加州大学圣克鲁兹分校</h3>
+          <p class="meta">游戏与可玩媒体学士 · 美国圣克鲁兹 · 2017–2021</p>
+          <p>院长嘉许名单、毕业设计视觉艺术奖。学习游戏历史、游戏设计、交互设计与数字媒体。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">技能与工具</h2>
+      <dl class="entries skills">
+        <div><dt>游戏设计</dt><dd>系统设计、玩家体验、叙事设计、长线运营、原型开发</dd></div>
+        <div><dt>开发与制作</dt><dd>Unity、Unreal Engine（基础）、Git、Spine、本地化流程</dd></div>
+        <div><dt>AI 工作流</dt><dd>日常使用 Codex、Claude Code，探索工具链设计与流程自动化</dd></div>
+        <div><dt>美术与音频</dt><dd>视频剪辑、像素美术、2D 美术与特效、基础音效设计</dd></div>
+        <div><dt>语言</dt><dd>中文（母语）、英语（专业工作水平）</dd></div>
+        <div><dt>游戏经历</dt><dd>Steam 玩过 189 款游戏，覆盖多个品类，累计竞技游戏经验超过一万小时</dd></div>
+      </dl>
+    </section>
   </main>
+
+  <footer class="site-footer wrap">
+    <p>严旭晴 · Xuqing Yan</p>
+    <a href="#top">回到顶部</a>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+
+    function syncThemeButton() {
+      toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+    }
+
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      syncThemeButton();
+      try {
+        localStorage.setItem('game-portfolio-theme', root.dataset.theme);
+      } catch {}
+    });
+
+    syncThemeButton();
+    toggle.hidden = false;
+  </script>
 </body>
 </html>
