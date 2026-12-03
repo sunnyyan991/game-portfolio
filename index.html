@@ -64,12 +64,8 @@
       cursor: pointer;
     }
     #theme-toggle:hover { border-color: var(--strong-line); }
-    .hero, .section { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 8vw, 8rem); }
-    .hero { padding-block: clamp(5rem, 13vw, 11rem) clamp(4.5rem, 10vw, 8rem); align-items: center; }
+    .section { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 8vw, 8rem); }
     .role { margin-top: 1.35rem; font-size: clamp(1.05rem, 2vw, 1.38rem); }
-    .intro { padding: clamp(1.4rem, 4vw, 2.75rem); background: var(--surface); border-bottom: 1px solid var(--strong-line); }
-    .intro p + p { margin-top: .9rem; }
-    .links { display: flex; gap: .6rem 1.3rem; flex-wrap: wrap; }
     .section { padding-block: clamp(2.4rem, 7vw, 5.2rem); border-top: 1px solid var(--line); scroll-margin-top: 1.25rem; }
     .entries > * + * { margin-top: 1.55rem; padding-top: 1.55rem; border-top: 1px solid var(--line); }
     .entry { display: grid; gap: .55rem; }
@@ -82,73 +78,94 @@
     .skills dt { font-weight: 650; }
     .site-footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2rem; }
     @media (max-width: 46rem) {
-      .hero, .section { grid-template-columns: 1fr; }
-      .site-header { align-items: flex-start; flex-direction: column; }
-      .hero { padding-block: 3.75rem; }
-    }
+        .site-header { align-items: flex-start; flex-direction: column; }
+      }
     @media (max-width: 25rem) {
       .skills > div { grid-template-columns: 1fr; }
       .site-header nav { gap: .5rem 1rem; }
+    }
+
+    [hidden] { display: none !important; }
+    .home-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 8vw, 8rem); padding-block: clamp(4.5rem, 11vw, 9.5rem); }
+    .home-intro { display: grid; gap: 1.35rem; align-content: start; }
+    .home-intro p { max-width: 32ch; }
+    .home-intro .role { margin-top: 0; }
+    .category-list, .project-index ol, .filters { padding: 0; margin: 0; list-style: none; }
+    .category-directory > h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 1rem; }
+    .category-list { border-top: 1px solid var(--line); }
+    .category-list li { border-bottom: 1px solid var(--line); }
+    .category-list a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: baseline; gap: .45rem 1rem; text-decoration: none; padding: 1.05rem .6rem; }
+    .category-list a:hover, .category-list a:focus-visible { background: var(--surface); color: var(--text); }
+    .category-list strong { font-size: clamp(1.05rem,2vw,1.35rem); }
+    .category-list span { color: var(--muted); font-size: .94rem; }
+    .page-top { display: grid; gap: .85rem; padding-block: clamp(2.65rem,6vw,5.25rem) 2.25rem; }
+    .page-top h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); }
+    .page-top p { color: var(--muted); }
+    .back-link { width: fit-content; }
+    .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.6rem; }
+    .filters a { display: block; padding: .5rem .85rem; border: 1px solid var(--line); text-decoration: none; font-size: .9rem; }
+    .filters a[aria-current] { background: var(--text); color: var(--background); border-color: var(--text); }
+    .project-gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem); gap: clamp(1.5rem,5vw,4.5rem); align-items: start; padding-bottom: 4rem; }
+    .project-feed { display: grid; gap: clamp(2.25rem,6vw,5rem); }
+    .project { scroll-margin-top: 2rem; min-width: 0; }
+    .project-cover { display: grid; place-items: center; aspect-ratio: 16 / 8.5; background: var(--cover); overflow: hidden; color: white; }
+    .project-cover img { width: 100%; height: 100%; object-fit: contain; }
+    .label-cover span { font-size: clamp(2rem,6vw,5rem); line-height: 1.05; font-weight: 650; letter-spacing: -.06em; padding: 1rem; text-align: center; }
+    .project-copy { display: grid; gap: .7rem; padding: 1rem 0 1.3rem; border-bottom: 1px solid var(--line); }
+    .project-copy p { max-width: 58ch; }
+    .project-index { position: sticky; top: 2rem; max-height: calc(100dvh - 4rem); overflow: auto; }
+    .project-index h2 { font-size: 1rem; margin-bottom: .7rem; }
+    .project-index button { font: inherit; color: var(--muted); text-align: left; width: 100%; padding: .35rem .7rem; border: 0; border-left: 2px solid var(--line); background: transparent; cursor: pointer; }
+    .project-index button:is(:hover,[aria-current]) { color: var(--text); border-left-color: var(--text); background: var(--surface); }
+    .detail-list { padding-bottom: 3rem; }
+    .detail-list dl { margin-bottom: .75rem; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+    .metrics dd { font-size: 1.8rem; font-weight: 650; }
+    @media (max-width: 48rem) {
+      .home-layout { grid-template-columns: 1fr; }
+      .project-gallery { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+      .project-index { grid-row: 1; position: sticky; top: 0; z-index: 1; background: var(--background); padding-block: .6rem; border-bottom: 1px solid var(--line); }
+      .project-index ol { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .15rem; }
+      .project-index li { flex: 0 0 auto; }
+      .project-index h2 { margin-bottom: .25rem; font-size: .9rem; }
+      .project-index button { white-space: nowrap; padding: .3rem .6rem; border-left: 0; border-bottom: 2px solid var(--line); font-size: .9rem; }
+      .project { scroll-margin-top: 6rem; }
+    }
+    @media (max-width: 25rem) {
+      .category-list a { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body id="top">
   <header class="site-header wrap">
-    <a class="wordmark" href="#top">XUQING YAN</a>
+    <a class="wordmark" href="#home">XUQING YAN</a>
     <nav aria-label="页面导航">
-      <a href="#projects">项目</a>
-      <a href="#experience">经历</a>
-      <a href="#education">教育</a>
-      <a href="#skills">技能</a>
+      <a href="#home">首页</a>
       <button id="theme-toggle" type="button" aria-pressed="false" hidden>日间模式</button>
     </nav>
   </header>
 
-  <main class="wrap">
-    <div class="hero">
-      <div>
-        <h1>严旭晴</h1>
-        <p class="role">游戏设计师 · 独立游戏开发</p>
-      </div>
-      <div class="intro">
-        <p>有 6 年以上游戏设计经验，做过手游系统策划、直播互动游戏原型、独立游戏开发与发行，也参与过游戏本地化上线。</p>
-        <p class="muted">目前在阿尔托大学攻读游戏设计硕士，关注游戏开发中的 AI 工具与工作流。</p>
-        <p class="links"><a href="#projects">查看项目</a><a href="https://steamcommunity.com/id/guoza/">Steam 主页</a></p>
-      </div>
+  <main class="wrap home-layout" id="view-home" data-view="home">
+    <div class="home-intro">
+      <h1 tabindex="-1">严旭晴</h1>
+      <p class="role">游戏设计师 · 独立游戏开发</p>
+      <p class="muted">目前在阿尔托大学攻读游戏设计硕士。做过手游系统策划、独立游戏开发与发行，也参与过直播互动原型和游戏本地化。现在关注 AI 如何进入游戏制作流程。</p>
     </div>
+    <nav class="category-directory" aria-label="技能与经历">
+      <h2>技能与经历</h2>
+      <ul class="category-list">
+        <li><a href="#experience"><strong>工作经历</strong><span>系统策划、创新产品、本地化与教育背景</span></a></li>
+        <li><a href="#playing"><strong>游戏经历</strong><span>Steam 库存、跨品类与竞技游戏经历</span></a></li>
+        <li><a href="#projects"><strong>项目经历</strong><span>独立游戏、个人项目与 itch.io</span></a></li>
+        <li><a href="#ai"><strong>AI 经历</strong><span>AI 订阅记录、工具与 AI 项目</span></a></li>
+        <li><a href="#art"><strong>美术技能</strong><span>像素美术、动画、UI/UX 与视听制作</span></a></li>
+      </ul>
+    </nav>
+  </main>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">精选项目</h2>
-      <div class="entries">
-        <article class="entry feature">
-          <h3 lang="en">Ann’s Parlor</h3>
-          <p>近期上线 Steam 的独立游戏。</p>
-        </article>
-        <article class="entry">
-          <h3>降妖散记</h3>
-          <p class="meta">游戏设计与开发 · 卡组构筑 Roguelike</p>
-          <p>五人团队开发的国风卡组构筑游戏，Steam 销量超过 80,000 份。我设计了幼龙角色「小雨」的牌组，用远古龙牌与法术牌组之间的切换表现角色特性。</p>
-          <p><a href="https://store.steampowered.com/app/1915510/">Steam 商店页</a></p>
-        </article>
-        <article class="entry">
-          <h3>蜥武士奇谭</h3>
-          <p class="meta">制作人 · 主设计师 · 2.5D 叙事冒险</p>
-          <p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带领一支以非设计背景成员为主的团队，在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p>
-        </article>
-        <article class="entry">
-          <h3 lang="en">Stellar Aquarium</h3>
-          <p class="meta">游戏设计 · 桌游</p>
-          <p>一款区域放置策略卡牌游戏。玩家收集鱼类、策划展览，并通过摆放决策获取积分。</p>
-        </article>
-        <article class="entry">
-          <h3 lang="en">Comet</h3>
-          <p class="meta">主美 · 游戏设计 · 毕业设计</p>
-          <p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="experience" aria-labelledby="experience-title">
+  <main class="wrap detail-list" id="view-experience" data-view="experience" hidden>
+    <div class="page-top"><a class="back-link" href="#home">返回首页</a><h1 tabindex="-1">工作经历</h1></div>
+<section class="section" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">工作经历</h2>
       <div class="entries">
         <article class="entry">
@@ -178,8 +195,7 @@
         </article>
       </div>
     </section>
-
-    <section class="section" id="education" aria-labelledby="education-title">
+<section class="section" id="education" aria-labelledby="education-title">
       <h2 id="education-title">教育背景</h2>
       <div class="entries">
         <article class="entry">
@@ -194,23 +210,82 @@
         </article>
       </div>
     </section>
+  </main>
 
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">技能与工具</h2>
-      <dl class="entries skills">
-        <div><dt>游戏设计</dt><dd>系统设计、玩家体验、叙事设计、长线运营、原型开发</dd></div>
-        <div><dt>开发与制作</dt><dd>Unity、Unreal Engine（基础）、Git、Spine、本地化流程</dd></div>
-        <div><dt>AI 工作流</dt><dd>日常使用 Codex、Claude Code，探索工具链设计与流程自动化</dd></div>
-        <div><dt>美术与音频</dt><dd>视频剪辑、像素美术、2D 美术与特效、基础音效设计</dd></div>
-        <div><dt>语言</dt><dd>中文（母语）、英语（专业工作水平）</dd></div>
-        <div><dt>游戏经历</dt><dd>Steam 玩过 189 款游戏，覆盖多个品类，累计竞技游戏经验超过一万小时</dd></div>
-      </dl>
-    </section>
+  <main class="wrap detail-list" id="view-playing" data-view="playing" hidden>
+    <div class="page-top"><a class="back-link" href="#home">返回首页</a><h1 tabindex="-1">游戏经历</h1></div>
+    <section class="section"><h2>Steam 库存</h2><div class="entries"><dl class="metrics"><div><dt>库中游戏</dt><dd>299</dd></div><div><dt>玩过的游戏</dt><dd>189</dd></div></dl><p>数据来自此前的 Steam 库存快照。</p><p><a href="https://steamcommunity.com/id/guoza/">Steam 主页</a></p></div></section>    <section class="section"><h2>其他游戏</h2><div class="entries"><p>累计超过一万小时竞技游戏经验，也长期体验不同品类的游戏。</p></div></section>
+  </main>
+
+  <main class="wrap" id="view-projects" data-view="projects" hidden>
+    <div class="page-top"><a class="back-link" href="#home">返回首页</a><h1 tabindex="-1">项目经历</h1><p>独立发行与个人作品。也可以在 <a href="https://gu0za.itch.io/">itch.io 主页</a> 浏览更多游戏。</p></div>
+    <nav aria-label="项目分类">
+      <ul class="filters">
+        <li><a data-filter="all" href="#projects">全部</a></li>
+        <li><a data-filter="indie" href="#projects/indie">独立游戏</a></li>
+        <li><a data-filter="personal" href="#projects/personal">个人项目</a></li>
+        <li><a data-filter="itch" href="#projects/itch">itch.io</a></li>
+      </ul>
+    </nav>
+    <div class="project-gallery">
+      <div class="project-feed">
+        <article class="project" id="project-ann" data-tags="indie" aria-labelledby="title-ann">
+          <div class="project-cover" style="--cover:#522c53"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4140580/c491b4fdb47c23feaca1ca814194554fc1d1b88d/header.jpg" alt="Ann’s Parlor 项目画面" decoding="async"></div>
+          <div class="project-copy"><p class="meta">独立游戏 · Steam</p><h2 id="title-ann">Ann’s Parlor</h2><p>女巫安在沉睡多年后回到小屋，通过水晶球为来访者解读命运，玩家的选择会改变他们的故事。</p><p><a href="https://store.steampowered.com/app/4140580/">Steam 商店页</a></p></div>
+        </article>
+        <article class="project" id="project-yao" data-tags="indie" aria-labelledby="title-yao">
+          <div class="project-cover" style="--cover:#493a28"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1915510/e9bd4c56f88da596de468c52b648fcf878de3956/header.jpg" alt="降妖散记 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy"><p class="meta">独立游戏 · Steam</p><h2 id="title-yao">降妖散记</h2><p>五人团队开发的国风卡组构筑游戏，Steam 销量超过 80,000 份。我负责幼龙角色「小雨」的牌组设计，以远古龙牌和法术牌组之间的切换表现角色特性。</p><p><a href="https://store.steampowered.com/app/1915510/">Steam 商店页</a></p></div>
+        </article>
+        <article class="project" id="project-lizard" data-tags="personal itch" aria-labelledby="title-lizard">
+          <div class="project-cover" style="--cover:#363f34"><img src="https://img.itch.zone/aW1nLzI0OTYzNzU0LnBuZw==/original/mt3ijm.png" alt="蜥武士奇谭 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy"><p class="meta">制作人 · 主设计师</p><h2 id="title-lizard">蜥武士奇谭</h2><p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带队在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p><p><a href="https://gu0za.itch.io/tale-of-lizard-samurai">itch.io 下载页</a></p></div>
+        </article>
+        <article class="project" id="project-stellar" data-tags="personal" aria-labelledby="title-stellar">
+          <div class="project-cover label-cover" style="--cover:#244654"><span aria-hidden="true">Stellar Aquarium</span></div>
+          <div class="project-copy"><p class="meta">游戏设计 · 策略桌游</p><h2 id="title-stellar">Stellar Aquarium</h2><p>一款区域放置策略卡牌游戏。玩家收集鱼类、策划展览，并通过摆放决策获取积分。</p></div>
+        </article>
+        <article class="project" id="project-comet" data-tags="personal itch" aria-labelledby="title-comet">
+          <div class="project-cover" style="--cover:#353550"><img src="https://img.itch.zone/aW1nLzYxNzcwMDEuanBn/original/ediv2a.jpg" alt="Comet 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy"><p class="meta">主美 · 游戏设计</p><h2 id="title-comet">Comet</h2><p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p><p><a href="https://zihao-liu.itch.io/comet">itch.io 下载页</a></p></div>
+        </article>
+        <article class="project" id="project-fish" data-tags="itch" aria-labelledby="title-fish">
+          <div class="project-cover" style="--cover:#27565a"><img src="https://img.itch.zone/aW1nLzI1NzYxMzQyLnBuZw==/original/Tsz2nL.png" alt="Walking Fish 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy"><p class="meta">Aalto Winter School · 游戏原型</p><h2 id="title-fish">Walking Fish</h2><p>为 Aalto Winter School 制作的小游戏，玩家操控一条能够行走、冲浪和跳跃的鱼。itch.io 页面标注了代码使用 AI 辅助。</p><p><a href="https://gu0za.itch.io/walking-fish">itch.io 下载页</a></p></div>
+        </article>
+        <article class="project" id="project-slime" data-tags="itch" aria-labelledby="title-slime">
+          <div class="project-cover" style="--cover:#385839"><img src="https://img.itch.zone/aW1nLzY0ODc5MDYucG5n/original/DDXQe9.png" alt="Slime in the Box 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy"><p class="meta">制作人 · 设计 · 美术与 UI/UX</p><h2 id="title-slime">Slime in the Box</h2><p>为 The Indie Tales Jam 制作的策略解谜游戏，围绕史莱姆吞噬和攻击力取舍展开。</p><p><a href="https://gu0za.itch.io/slimeinabox">itch.io 下载页</a></p></div>
+        </article>
+      </div>
+      <aside class="project-index" aria-labelledby="index-title">
+        <h2 id="index-title">作品索引</h2>
+        <ol>
+          <li data-project="ann"><button type="button" aria-controls="project-ann">Ann’s Parlor</button></li>
+          <li data-project="yao"><button type="button" aria-controls="project-yao">降妖散记</button></li>
+          <li data-project="lizard"><button type="button" aria-controls="project-lizard">蜥武士奇谭</button></li>
+          <li data-project="stellar"><button type="button" aria-controls="project-stellar">Stellar Aquarium</button></li>
+          <li data-project="comet"><button type="button" aria-controls="project-comet">Comet</button></li>
+          <li data-project="fish"><button type="button" aria-controls="project-fish">Walking Fish</button></li>
+          <li data-project="slime"><button type="button" aria-controls="project-slime">Slime in the Box</button></li>
+        </ol>
+      </aside>
+    </div>
+  </main>
+
+  <main class="wrap detail-list" id="view-ai" data-view="ai" hidden>
+    <div class="page-top"><a class="back-link" href="#home">返回首页</a><h1 tabindex="-1">AI 经历</h1></div>
+    <section class="section"><h2>AI 订阅记录</h2><div class="entries"><p>已使用 Codex 和 Claude Code，关注工具链设计与流程自动化。订阅平台、方案和使用时间待补充。</p></div></section>    <section class="section"><h2>AI 项目</h2><div class="entries"><article class="entry"><h3>Walking Fish</h3><p>在 Aalto Winter School 制作的游戏原型。项目发布页注明使用 AI 辅助代码。</p><p><a href="https://gu0za.itch.io/walking-fish">查看项目</a></p></article></div></section>
+  </main>
+
+  <main class="wrap detail-list" id="view-art" data-view="art" hidden>
+    <div class="page-top"><a class="back-link" href="#home">返回首页</a><h1 tabindex="-1">美术技能</h1></div>
+    <section class="section"><h2>技能</h2><div class="entries"><dl class="entries skills"><div><dt>视觉</dt><dd>像素美术、2D 美术与特效、UI/UX</dd></div><div><dt>动态与声音</dt><dd>Spine 动画、视频剪辑、基础音效设计</dd></div></dl></div></section>    <section class="section"><h2>相关项目</h2><div class="entries"><article class="entry"><h3>Comet</h3><p>担任主美，获该届毕业设计最佳美术奖。</p><p><a href="https://zihao-liu.itch.io/comet">查看项目</a></p></article><article class="entry"><h3>降妖散记</h3><p>承担 UI/UX、Spine 动画、角色特效与音效制作。</p></article></div></section>
   </main>
 
   <footer class="site-footer wrap">
     <p>严旭晴 · Xuqing Yan</p>
-    <a href="#top">回到顶部</a>
+    <a href="#home">首页</a>
   </footer>
 
   <script>
@@ -231,6 +306,83 @@
 
     syncThemeButton();
     toggle.hidden = false;
+
+    const views = [...document.querySelectorAll('[data-view]')];
+    const filterLinks = [...document.querySelectorAll('[data-filter]')];
+    const cards = [...document.querySelectorAll('.project')];
+    const indexRows = [...document.querySelectorAll('[data-project]')];
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = matchMedia('(max-width: 48rem)');
+    const gallery = document.getElementById('view-projects');
+    const index = document.querySelector('.project-index');
+    let activeView;
+    let activeFilter;
+    let scrollFrame = 0;
+
+    function updateIndex() {
+      if (gallery.hidden) return;
+      const visibleCards = cards.filter(card => !card.hidden);
+      const checkpoint = mobile.matches ? index.getBoundingClientRect().bottom + 24 : innerHeight * 0.35;
+      let active = visibleCards[0];
+      for (const card of visibleCards) {
+        if (card.getBoundingClientRect().top > checkpoint) break;
+        active = card;
+      }
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3 && scrollY > 0) {
+        active = visibleCards.at(-1);
+      }
+      for (const row of indexRows) {
+        const button = row.querySelector('button');
+        if (active && button.getAttribute('aria-controls') === active.id) {
+          button.setAttribute('aria-current', 'location');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    function renderRoute(focusHeading = false) {
+      const [name, requestedFilter] = location.hash.slice(1).split('/');
+      const selectedView = views.find(view => view.dataset.view === name) || views[0];
+      const selectedFilter = filterLinks.some(link => link.dataset.filter === requestedFilter) ? requestedFilter : 'all';
+      const viewChanged = activeView !== selectedView;
+      const filterChanged = activeFilter !== selectedFilter;
+      activeView = selectedView;
+      activeFilter = selectedFilter;
+      for (const view of views) view.hidden = view !== selectedView;
+      for (const link of filterLinks) {
+        if (link.dataset.filter === selectedFilter) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      for (const [position, card] of cards.entries()) {
+        card.hidden = selectedFilter !== 'all' && !card.dataset.tags.split(' ').includes(selectedFilter);
+        indexRows[position].hidden = card.hidden;
+      }
+      const heading = selectedView.querySelector('h1');
+      document.title = viewChanged && name && name !== 'home' && selectedView !== views[0]
+        ? heading.textContent + ' · 严旭晴'
+        : selectedView === views[0] ? '严旭晴 Xuqing Yan · 游戏作品集' : heading.textContent + ' · 严旭晴';
+      if (viewChanged || filterChanged) window.scrollTo(0, 0);
+      if (viewChanged && focusHeading) heading.focus({preventScroll: true});
+      updateIndex();
+    }
+
+    for (const row of indexRows) {
+      const button = row.querySelector('button');
+      button.addEventListener('click', () => {
+        document.getElementById(button.getAttribute('aria-controls')).scrollIntoView({
+          block: 'start',
+          behavior: reduceMotion.matches ? 'instant' : 'smooth'
+        });
+      });
+    }
+    window.addEventListener('scroll', () => {
+      if (scrollFrame || gallery.hidden) return;
+      scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; updateIndex(); });
+    }, {passive: true});
+    window.addEventListener('resize', updateIndex);
+    window.addEventListener('hashchange', () => renderRoute(true));
+    renderRoute();
   </script>
 </body>
 </html>
