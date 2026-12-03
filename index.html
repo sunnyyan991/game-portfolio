@@ -88,7 +88,12 @@
     [hidden] { display: none !important; }
     .home-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 8vw, 8rem); padding-block: clamp(4.5rem, 11vw, 9.5rem); }
     .home-intro { display: grid; gap: 1.35rem; align-content: start; }
-    .home-intro p { max-width: 32ch; }
+    .home-intro h1 { font-size: clamp(2.15rem, 3.25vw, 3.4rem); letter-spacing: -.045em; }
+    .home-intro p { max-width: 34em; }
+    .home-summary { display: grid; gap: .85rem; }
+    .home-summary > div { padding-top: .75rem; border-top: 1px solid var(--line); }
+    .home-summary dt { margin-bottom: .2rem; font-weight: 650; }
+    .home-summary dd { color: var(--muted); font-size: .94rem; }
     .home-intro .role { margin-top: 0; }
     .category-list, .project-index ol, .filters { padding: 0; margin: 0; list-style: none; }
     .category-directory > h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 1rem; }
@@ -149,7 +154,20 @@
     <div class="home-intro">
       <h1 tabindex="-1">严旭晴</h1>
       <p class="role">游戏设计师 · 独立游戏开发</p>
-      <p class="muted">目前在阿尔托大学攻读游戏设计硕士。做过手游系统策划、独立游戏开发与发行，也参与过直播互动原型和游戏本地化。现在关注 AI 如何进入游戏制作流程。</p>
+      <p class="muted">做过手游系统策划、独立游戏开发与发行，也参与过直播互动原型和游戏本地化。现在关注 AI 如何进入游戏制作流程。</p>
+      <dl class="home-summary">
+        <div>
+          <dt>教育背景</dt>
+          <dd>阿尔托大学 · 游戏设计硕士（在读）</dd>
+          <dd>加州大学圣克鲁兹分校 · 游戏与可玩媒体学士</dd>
+        </div>
+        <div>
+          <dt>工作经历</dt>
+          <dd>椰岛游戏 ·《江南百景图》系统策划</dd>
+          <dd>MoGames ·《降妖散记》独立游戏开发</dd>
+          <dd>哔哩哔哩 · 创新产品与游戏本地化策划</dd>
+        </div>
+      </dl>
     </div>
     <nav class="category-directory" aria-label="技能与经历">
       <h2>技能与经历</h2>
