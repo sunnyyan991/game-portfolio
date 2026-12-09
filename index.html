@@ -179,6 +179,16 @@
     .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
     .work-view { padding-bottom: 4rem; }
     .work-view .page-top p { max-width: 62ch; }
+    .project-expander { border-top: 1px solid var(--line); padding-top: .75rem; }
+    .project-expander summary { cursor: pointer; width: fit-content; padding: .2rem 0; font-weight: 600; }
+    .project-expander summary:hover { color: var(--muted); }
+    .project-expander[open] .expand-label,
+    .project-expander:not([open]) .collapse-label { display: none; }
+    .work-detail { display: grid; gap: 1.25rem; }
+    .project-expander .work-detail { margin-top: 1rem; }
+    .work-description { display: grid; gap: .45rem; }
+    .work-description p { max-width: 62ch; color: var(--muted); }
+    .work-boards a { display: block; }
     .work-boards { display: grid; gap: 1.25rem; }
     .work-boards img { display: block; width: 100%; height: auto; }
     .project { scroll-margin-top: 2rem; min-width: 0; }
@@ -447,6 +457,9 @@
             <h3 id="title-ann">Ann’s Parlor</h3>
             <p>女巫安在沉睡多年后回到小屋，通过水晶球为来访者解读命运，玩家的选择会改变他们的故事。</p>
             <p class="project-links"><a href="#work/ann">作品介绍页</a><a href="https://store.steampowered.com/app/4140580/">Steam 商店页</a></p>
+            <details class="project-expander" data-work-detail="ann">
+              <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
+            </details>
           </div>
         </article>
         </section>
@@ -480,6 +493,9 @@
             <h3 id="title-comet">Comet</h3>
             <p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p>
             <p class="project-links"><a href="#work/comet">作品介绍页</a><a href="https://zihao-liu.itch.io/comet">itch.io 下载页</a></p>
+            <details class="project-expander" data-work-detail="comet">
+              <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
+            </details>
           </div>
         </article>
         <article class="project" id="project-slime" data-tags="personal" aria-labelledby="title-slime">
@@ -498,6 +514,9 @@
             <h3 id="title-pig">回旋猪猪镖</h3>
             <p>用回旋镖进行挑战的小游戏。</p>
             <p class="project-links"><a href="#work/pig">作品介绍页</a><a href="https://gu0za.itch.io/rondopiggy">itch.io 下载页</a></p>
+            <details class="project-expander" data-work-detail="pig">
+              <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
+            </details>
           </div>
         </article>
         <article class="project" id="project-lizard" data-tags="personal" aria-labelledby="title-lizard">
@@ -507,6 +526,9 @@
             <h3 id="title-lizard">蜥武士奇谭</h3>
             <p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带队在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p>
             <p class="project-links"><a href="#work/lizard">作品介绍页</a><a href="https://gu0za.itch.io/tale-of-lizard-samurai">itch.io 下载页</a></p>
+            <details class="project-expander" data-work-detail="lizard">
+              <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
+            </details>
           </div>
         </article>
         <article class="project" id="project-whatsnext" data-tags="personal" aria-labelledby="title-whatsnext">
@@ -579,6 +601,9 @@
             <h3 id="title-stellar">Stellar Aquarium</h3>
             <p>一款区域放置策略卡牌游戏。玩家收集鱼类、策划展览，并通过摆放决策获取积分。</p>
             <p class="project-links"><a href="#work/stellar">作品介绍页</a></p>
+            <details class="project-expander" data-work-detail="stellar">
+              <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
+            </details>
           </div>
         </article>
         </section>
@@ -626,14 +651,34 @@
       <p>女巫安在沉睡多年后回到小屋，通过水晶球为来访者解读命运，玩家的选择会改变他们的故事。</p>
       <p class="project-links"><a href="https://store.steampowered.com/app/4140580/">Steam 商店页</a></p>
     </div>
-    <div class="work-boards" aria-label="Ann’s Parlor 作品排版">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/cover.png" alt="Ann’s Parlor 原作品集封面" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/10.png" alt="Ann’s Parlor 作品排版第 1 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/11.png" alt="Ann’s Parlor 作品排版第 2 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/12.png" alt="Ann’s Parlor 作品排版第 3 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/13.png" alt="Ann’s Parlor 作品排版第 4 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/14.png" alt="Ann’s Parlor 作品排版第 5 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/15.png" alt="Ann’s Parlor 作品排版第 6 页" loading="lazy" decoding="async">
+    <div class="work-detail">
+      <div class="work-description">
+        <h2>作品详情</h2>
+        <p>玩家在水晶球中为来访者占卜，通过解谜和叙事选择推动不同的故事分支。排版展示了占卜玩法、界面设计、故事分支，以及内容配置与制作管理。</p>
+      </div>
+      <div class="work-boards" aria-label="Ann’s Parlor 作品排版">
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/cover.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Ann’s Parlor · 封面">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/cover.png" alt="Ann’s Parlor · 封面" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/10.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Ann’s Parlor · 项目概览、团队与灵感">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/10.png" alt="Ann’s Parlor · 项目概览、团队与灵感" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/11.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Ann’s Parlor · 故事与占卜流程">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/11.png" alt="Ann’s Parlor · 故事与占卜流程" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/12.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Ann’s Parlor · 界面设计">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/12.png" alt="Ann’s Parlor · 界面设计" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/13.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Ann’s Parlor · 解谜机制与玩法流程">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/13.png" alt="Ann’s Parlor · 解谜机制与玩法流程" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/14.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Ann’s Parlor · 故事分支与主要角色">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/14.png" alt="Ann’s Parlor · 故事分支与主要角色" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/15.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Ann’s Parlor · 设计文档、制作管理和内容配置">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/15.png" alt="Ann’s Parlor · 设计文档、制作管理和内容配置" loading="lazy" decoding="async">
+        </a>
+      </div>
     </div>
   </main>
 
@@ -667,7 +712,17 @@
       <p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p>
       <p class="project-links"><a href="https://zihao-liu.itch.io/comet">itch.io 下载页</a></p>
     </div>
-    <div class="project-cover" style="--cover:#353550"><img src="https://img.itch.zone/aW1nLzYxNzcwMDEuanBn/original/ediv2a.jpg" alt="Comet 项目画面" decoding="async" loading="lazy"></div>
+    <div class="work-detail">
+      <div class="work-description">
+        <h2>作品详情</h2>
+        <p>以像素美术讲述小女孩与夜莺追逐彗星的故事。原排版介绍了团队分工，并展示夏、秋、冬三个关卡的场景与玩法。</p>
+      </div>
+      <div class="work-boards" aria-label="Comet 作品排版">
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/05_Selected%20Projects/cover.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Comet · 项目概览、团队分工与三个季节关卡">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/05_Selected%20Projects/cover.png" alt="Comet · 项目概览、团队分工与三个季节关卡" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </div>
   </main>
 
   <main class="wrap work-view" id="view-work-slime" data-view="work/slime" hidden>
@@ -689,7 +744,17 @@
       <p>用回旋镖进行挑战的小游戏。</p>
       <p class="project-links"><a href="https://gu0za.itch.io/rondopiggy">itch.io 下载页</a></p>
     </div>
-    <div class="project-cover" style="--cover:#2a292c"><img src="https://img.itch.zone/aW1nLzEwMzI2Njg2LnBuZw%3D%3D/original/%2F%2BzLJV.png" alt="回旋猪猪镖 项目画面" decoding="async" loading="lazy"></div>
+    <div class="work-detail">
+      <div class="work-description">
+        <h2>作品详情</h2>
+        <p>玩家用回旋武器清除怪物，接住飞回的武器和金币，在逐步加大的挑战中升级。原排版展示了战斗、拾取与升级，也记录了开发与制作过程。</p>
+      </div>
+      <div class="work-boards" aria-label="回旋猪猪镖 作品排版">
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/05_Selected%20Projects/2.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：回旋猪猪镖 · 项目概览、战斗机制、开发过程与团队分工">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/05_Selected%20Projects/2.png" alt="回旋猪猪镖 · 项目概览、战斗机制、开发过程与团队分工" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </div>
   </main>
 
   <main class="wrap work-view" id="view-work-lizard" data-view="work/lizard" hidden>
@@ -700,14 +765,34 @@
       <p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带队在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p>
       <p class="project-links"><a href="https://gu0za.itch.io/tale-of-lizard-samurai">itch.io 下载页</a></p>
     </div>
-    <div class="work-boards" aria-label="蜥武士奇谭 作品排版">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/cover.png" alt="蜥武士奇谭 原作品集封面" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/17.png" alt="蜥武士奇谭 作品排版第 1 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/18.png" alt="蜥武士奇谭 作品排版第 2 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/19.png" alt="蜥武士奇谭 作品排版第 3 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/20.png" alt="蜥武士奇谭 作品排版第 4 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/21.png" alt="蜥武士奇谭 作品排版第 5 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/22.png" alt="蜥武士奇谭 作品排版第 6 页" loading="lazy" decoding="async">
+    <div class="work-detail">
+      <div class="work-description">
+        <h2>作品详情</h2>
+        <p>转生为蜥蜴的武士在微观世界里解谜和战斗。原排版从故事分镜讲到解谜与战斗机制，并展示关卡从概念到引擎里的迭代、UI/UX 与团队制作流程。</p>
+      </div>
+      <div class="work-boards" aria-label="蜥武士奇谭 作品排版">
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/cover.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：蜥武士奇谭 · 封面">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/cover.png" alt="蜥武士奇谭 · 封面" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/17.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：蜥武士奇谭 · 项目概览、灵感与故事分镜">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/17.png" alt="蜥武士奇谭 · 项目概览、灵感与故事分镜" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/18.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：蜥武士奇谭 · 体验目标、解谜与战斗机制">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/18.png" alt="蜥武士奇谭 · 体验目标、解谜与战斗机制" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/19.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：蜥武士奇谭 · 关卡设计与制作">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/19.png" alt="蜥武士奇谭 · 关卡设计与制作" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/20.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：蜥武士奇谭 · 关卡概念与引擎内迭代">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/20.png" alt="蜥武士奇谭 · 关卡概念与引擎内迭代" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/21.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：蜥武士奇谭 · 界面与交互设计">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/21.png" alt="蜥武士奇谭 · 界面与交互设计" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/22.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：蜥武士奇谭 · 制作流程与团队">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/22.png" alt="蜥武士奇谭 · 制作流程与团队" loading="lazy" decoding="async">
+        </a>
+      </div>
     </div>
   </main>
 
@@ -795,14 +880,34 @@
       <p class="meta">游戏设计 · 策略桌游</p>
       <p>一款区域放置策略卡牌游戏。玩家收集鱼类、策划展览，并通过摆放决策获取积分。</p>
     </div>
-    <div class="work-boards" aria-label="Stellar Aquarium 作品排版">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/cover.png" alt="Stellar Aquarium 原作品集封面" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/3.png" alt="Stellar Aquarium 作品排版第 1 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/4.png" alt="Stellar Aquarium 作品排版第 2 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/5.png" alt="Stellar Aquarium 作品排版第 3 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/6.png" alt="Stellar Aquarium 作品排版第 4 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/7.png" alt="Stellar Aquarium 作品排版第 5 页" loading="lazy" decoding="async">
-      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/8.png" alt="Stellar Aquarium 作品排版第 6 页" loading="lazy" decoding="async">
+    <div class="work-detail">
+      <div class="work-description">
+        <h2>作品详情</h2>
+        <p>双人竞争桌游。玩家收集鱼类，在有限的展览空间里摆放鱼卡，并利用卡牌效果与资源作出取舍。排版收录了组件、回合规则、试玩反馈，以及从早期原型到最终版本的迭代。</p>
+      </div>
+      <div class="work-boards" aria-label="Stellar Aquarium 作品排版">
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/cover.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Stellar Aquarium · 封面">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/cover.png" alt="Stellar Aquarium · 封面" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/3.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Stellar Aquarium · 设计灵感与玩法特点">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/3.png" alt="Stellar Aquarium · 设计灵感与玩法特点" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/4.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Stellar Aquarium · 组件与卡牌">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/4.png" alt="Stellar Aquarium · 组件与卡牌" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/5.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Stellar Aquarium · 开局与回合规则">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/5.png" alt="Stellar Aquarium · 开局与回合规则" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/6.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Stellar Aquarium · 原型、试玩反馈与迭代">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/6.png" alt="Stellar Aquarium · 原型、试玩反馈与迭代" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/7.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Stellar Aquarium · 设计问题与实玩画面">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/7.png" alt="Stellar Aquarium · 设计问题与实玩画面" loading="lazy" decoding="async">
+        </a>
+        <a href="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/8.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）：Stellar Aquarium · 制作流程与美术">
+          <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/8.png" alt="Stellar Aquarium · 制作流程与美术" loading="lazy" decoding="async">
+        </a>
+      </div>
     </div>
   </main>
 
@@ -913,6 +1018,15 @@
           block: 'start',
           behavior: reduceMotion.matches ? 'instant' : 'smooth'
         });
+      });
+    }
+    for (const expander of document.querySelectorAll('[data-work-detail]')) {
+      expander.addEventListener('toggle', () => {
+        if (expander.open && !expander.querySelector('.work-detail')) {
+          const work = document.getElementById(`view-work-${expander.dataset.workDetail}`);
+          expander.append(work.querySelector('.work-detail').cloneNode(true));
+        }
+        updateIndex();
       });
     }
     window.addEventListener('scroll', () => {
