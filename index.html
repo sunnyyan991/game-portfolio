@@ -172,7 +172,15 @@
     .filters a { display: block; padding: .5rem .85rem; border: 1px solid var(--line); text-decoration: none; font-size: .9rem; }
     .filters a[aria-current] { background: var(--text); color: var(--background); border-color: var(--text); }
     .project-gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem); gap: clamp(1.5rem,5vw,4.5rem); align-items: start; padding-bottom: 4rem; }
-    .project-feed { display: grid; gap: clamp(2.25rem,6vw,5rem); }
+    .project-feed { display: grid; gap: clamp(2.5rem,6vw,5rem); }
+    .project-group { display: grid; gap: clamp(1.75rem,4vw,3rem); }
+    .project-group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.5rem; }
+    .project-group-heading h2 { font-size: clamp(1.5rem,3vw,2.2rem); }
+    .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+    .work-view { padding-bottom: 4rem; }
+    .work-view .page-top p { max-width: 62ch; }
+    .work-boards { display: grid; gap: 1.25rem; }
+    .work-boards img { display: block; width: 100%; height: auto; }
     .project { scroll-margin-top: 2rem; min-width: 0; }
     .project-cover { display: grid; place-items: center; aspect-ratio: 16 / 8.5; background: var(--cover); overflow: hidden; color: white; }
     .project-cover img { width: 100%; height: 100%; object-fit: contain; }
@@ -415,58 +423,392 @@
   </main>
 
   <main class="wrap" id="view-projects" data-view="projects" hidden>
-    <div class="page-top"><a class="back-link" href="#home">返回首页</a><h1 tabindex="-1">项目经历</h1><p>独立发行与个人作品。也可以在 <a href="https://gu0za.itch.io/">itch.io 主页</a> 浏览更多游戏。</p></div>
+    <div class="page-top"><a class="back-link" href="#home">返回首页</a><h1 tabindex="-1">项目经历</h1></div>
     <nav aria-label="项目分类">
       <ul class="filters">
         <li><a data-filter="all" href="#projects">全部</a></li>
         <li><a data-filter="indie" href="#projects/indie">独立游戏</a></li>
         <li><a data-filter="personal" href="#projects/personal">个人项目</a></li>
-        <li><a data-filter="itch" href="#projects/itch">itch.io</a></li>
       </ul>
     </nav>
     <div class="project-gallery">
       <div class="project-feed">
-        <article class="project" id="project-ann" data-tags="indie" aria-labelledby="title-ann">
-          <div class="project-cover" style="--cover:#522c53"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4140580/c491b4fdb47c23feaca1ca814194554fc1d1b88d/header.jpg" alt="Ann’s Parlor 项目画面" decoding="async"></div>
-          <div class="project-copy"><p class="meta">独立游戏 · Steam</p><h2 id="title-ann">Ann’s Parlor</h2><p>女巫安在沉睡多年后回到小屋，通过水晶球为来访者解读命运，玩家的选择会改变他们的故事。</p><p><a href="https://store.steampowered.com/app/4140580/">Steam 商店页</a></p></div>
-        </article>
+        <section class="project-group" data-project-group="indie" aria-labelledby="group-indie">
+          <header class="project-group-heading">
+            <h2 id="group-indie">独立游戏</h2>
+          </header>
         <article class="project" id="project-yao" data-tags="indie" aria-labelledby="title-yao">
           <div class="project-cover" style="--cover:#493a28"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1915510/e9bd4c56f88da596de468c52b648fcf878de3956/header.jpg" alt="降妖散记 项目画面" decoding="async" loading="lazy"></div>
-          <div class="project-copy"><p class="meta">独立游戏 · Steam</p><h2 id="title-yao">降妖散记</h2><p>五人团队开发的国风卡组构筑游戏，Steam 销量超过 80,000 份。我负责幼龙角色「小雨」的牌组设计，以远古龙牌和法术牌组之间的切换表现角色特性。</p><p><a href="https://store.steampowered.com/app/1915510/">Steam 商店页</a></p></div>
+          <div class="project-copy">
+            <p class="meta">独立游戏 · Steam</p>
+            <h3 id="title-yao">降妖散记</h3>
+            <p>五人团队开发的国风卡组构筑游戏，Steam 销量超过 80,000 份。我负责幼龙角色「小雨」的牌组设计，以远古龙牌和法术牌组之间的切换表现角色特性。</p>
+            <p class="project-links"><a href="#work/yao">作品介绍页</a><a href="https://store.steampowered.com/app/1915510/">Steam 商店页</a></p>
+          </div>
         </article>
-        <article class="project" id="project-lizard" data-tags="personal itch" aria-labelledby="title-lizard">
+        <article class="project" id="project-ann" data-tags="indie" aria-labelledby="title-ann">
+          <div class="project-cover" style="--cover:#522c53"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4140580/c491b4fdb47c23feaca1ca814194554fc1d1b88d/header.jpg" alt="Ann’s Parlor 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">独立游戏 · Steam</p>
+            <h3 id="title-ann">Ann’s Parlor</h3>
+            <p>女巫安在沉睡多年后回到小屋，通过水晶球为来访者解读命运，玩家的选择会改变他们的故事。</p>
+            <p class="project-links"><a href="#work/ann">作品介绍页</a><a href="https://store.steampowered.com/app/4140580/">Steam 商店页</a></p>
+          </div>
+        </article>
+        </section>
+        <section class="project-group" data-project-group="personal" aria-labelledby="group-personal">
+          <header class="project-group-heading">
+            <h2 id="group-personal">个人项目</h2>
+            <a href="https://gu0za.itch.io/">进入我的 itch.io 主页</a>
+          </header>
+        <article class="project" id="project-maomao" data-tags="personal" aria-labelledby="title-maomao">
+          <div class="project-cover" style="--cover:#2a292c"><img src="https://img.itch.zone/aW1nLzMyMzA5NzYzLnBuZw%3D%3D/original/2WoKw2.png" alt="MAOMAO 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">Game Jam · 节奏游戏</p>
+            <h3 id="title-maomao">MAOMAO</h3>
+            <p>围绕「Full Circle」主题制作的猫咪迪斯科节奏游戏。玩家跟着节拍按下空格。</p>
+            <p class="project-links"><a href="#work/maomao">作品介绍页</a><a href="https://gu0za.itch.io/maomao">itch.io 下载与试玩</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-blue" data-tags="personal" aria-labelledby="title-blue">
+          <div class="project-cover" style="--cover:#2a292c"><img src="https://img.itch.zone/aW1nLzI5OTM3NTE1LnBuZw%3D%3D/original/jhIRox.png" alt="The Blue Unseen 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">Nimble Game Jam · 深海探索</p>
+            <h3 id="title-blue">The Blue Unseen</h3>
+            <p>在黑暗海域寻找光源。游动能照亮周围，也会引来潜伏的生物。</p>
+            <p class="project-links"><a href="#work/blue">作品介绍页</a><a href="https://tinydove.itch.io/the-blue-unseen">itch.io 网页试玩</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-comet" data-tags="personal" aria-labelledby="title-comet">
+          <div class="project-cover" style="--cover:#353550"><img src="https://img.itch.zone/aW1nLzYxNzcwMDEuanBn/original/ediv2a.jpg" alt="Comet 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">主美 · 游戏设计</p>
+            <h3 id="title-comet">Comet</h3>
+            <p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p>
+            <p class="project-links"><a href="#work/comet">作品介绍页</a><a href="https://zihao-liu.itch.io/comet">itch.io 下载页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-slime" data-tags="personal" aria-labelledby="title-slime">
+          <div class="project-cover" style="--cover:#385839"><img src="https://img.itch.zone/aW1nLzY0ODc5MDYucG5n/original/DDXQe9.png" alt="Slime in the Box 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">制作人 · 设计 · 美术与 UI/UX</p>
+            <h3 id="title-slime">Slime in the Box</h3>
+            <p>为 The Indie Tales Jam 制作的策略解谜游戏，围绕史莱姆吞噬和攻击力取舍展开。</p>
+            <p class="project-links"><a href="#work/slime">作品介绍页</a><a href="https://gu0za.itch.io/slimeinabox">itch.io 下载页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-pig" data-tags="personal" aria-labelledby="title-pig">
+          <div class="project-cover" style="--cover:#2a292c"><img src="https://img.itch.zone/aW1nLzEwMzI2Njg2LnBuZw%3D%3D/original/%2F%2BzLJV.png" alt="回旋猪猪镖 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">独立小游戏</p>
+            <h3 id="title-pig">回旋猪猪镖</h3>
+            <p>用回旋镖进行挑战的小游戏。</p>
+            <p class="project-links"><a href="#work/pig">作品介绍页</a><a href="https://gu0za.itch.io/rondopiggy">itch.io 下载页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-lizard" data-tags="personal" aria-labelledby="title-lizard">
           <div class="project-cover" style="--cover:#363f34"><img src="https://img.itch.zone/aW1nLzI0OTYzNzU0LnBuZw==/original/mt3ijm.png" alt="蜥武士奇谭 项目画面" decoding="async" loading="lazy"></div>
-          <div class="project-copy"><p class="meta">制作人 · 主设计师</p><h2 id="title-lizard">蜥武士奇谭</h2><p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带队在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p><p><a href="https://gu0za.itch.io/tale-of-lizard-samurai">itch.io 下载页</a></p></div>
+          <div class="project-copy">
+            <p class="meta">制作人 · 主设计师</p>
+            <h3 id="title-lizard">蜥武士奇谭</h3>
+            <p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带队在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p>
+            <p class="project-links"><a href="#work/lizard">作品介绍页</a><a href="https://gu0za.itch.io/tale-of-lizard-samurai">itch.io 下载页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-whatsnext" data-tags="personal" aria-labelledby="title-whatsnext">
+          
+          <div class="project-copy">
+            <p class="meta">制作人 · 2022 CIGA Game Jam</p>
+            <h3 id="title-whatsnext">然后捏？</h3>
+            <p>通过点击探索魔术师帽子里的意外发现。</p>
+            <p class="project-links"><a href="#work/whatsnext">作品介绍页</a><a href="https://gu0za.itch.io/whatsnext">itch.io 下载页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-counterclockwise" data-tags="personal" aria-labelledby="title-counterclockwise">
+          
+          <div class="project-copy">
+            <p class="meta">UCSC · 2D 像素解谜</p>
+            <h3 id="title-counterclockwise">Counterclockwise 逆时针</h3>
+            <p>围绕时间旅行展开的像素解谜游戏，由加州大学圣克鲁兹分校的学生团队制作。</p>
+            <p class="project-links"><a href="#work/counterclockwise">作品介绍页</a><a href="https://n04hj.itch.io/counterclockwise">itch.io 下载页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-fish" data-tags="personal" aria-labelledby="title-fish">
+          <div class="project-cover" style="--cover:#27565a"><img src="https://img.itch.zone/aW1nLzI1NzYxMzQyLnBuZw==/original/Tsz2nL.png" alt="Walking Fish 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">Aalto Winter School · 游戏原型</p>
+            <h3 id="title-fish">Walking Fish</h3>
+            <p>为 Aalto Winter School 制作的小游戏，玩家操控一条能够行走、冲浪和跳跃的鱼。itch.io 页面标注了代码使用 AI 辅助。</p>
+            <p class="project-links"><a href="#work/fish">作品介绍页</a><a href="https://gu0za.itch.io/walking-fish">itch.io 下载页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-garden" data-tags="personal" aria-labelledby="title-garden">
+          
+          <div class="project-copy">
+            <p class="meta">UI 设计 · 美术指导</p>
+            <h3 id="title-garden">Secret Garden</h3>
+            <p>跟随进入梦境的小女孩，探索以关卡设计为核心的网页小游戏。</p>
+            <p class="project-links"><a href="#work/garden">作品介绍页</a><a href="https://glucose-one.itch.io/secret-garden">itch.io 网页试玩</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-delivery" data-tags="personal" aria-labelledby="title-delivery">
+          
+          <div class="project-copy">
+            <p class="meta">2D · 单人游戏</p>
+            <h3 id="title-delivery">Delivery Survival</h3>
+            <p>与 Cetacean 合作制作的 2D 休闲游戏，可在 Windows 游玩。</p>
+            <p class="project-links"><a href="#work/delivery">作品介绍页</a><a href="https://jingyu1999.itch.io/delivery-survival">itch.io 下载页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-computer" data-tags="personal" aria-labelledby="title-computer">
+          
+          <div class="project-copy">
+            <p class="meta">Global Game Jam 2022</p>
+            <h3 id="title-computer">我的电脑（绿化版）</h3>
+            <p>一款点击互动游戏，以逐渐被广告挤满的电脑讽刺免费软件的商业化体验。</p>
+            <p class="project-links"><a href="#work/computer">作品介绍页</a><a href="https://claude-jhin.itch.io/mycomputer">itch.io 下载页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-seal" data-tags="personal" aria-labelledby="title-seal">
+          
+          <div class="project-copy">
+            <p class="meta">图形与美术 · 网页小游戏</p>
+            <h3 id="title-seal">Sliding Seal</h3>
+            <p>让在冰面上滑行的海豹跳过冰块，尽可能滑得更远。</p>
+            <p class="project-links"><a href="#work/seal">作品介绍页</a><a href="https://glucose-one.itch.io/sliding-seal">itch.io 网页试玩</a></p>
+          </div>
         </article>
         <article class="project" id="project-stellar" data-tags="personal" aria-labelledby="title-stellar">
-          <div class="project-cover label-cover" style="--cover:#244654"><span aria-hidden="true">Stellar Aquarium</span></div>
-          <div class="project-copy"><p class="meta">游戏设计 · 策略桌游</p><h2 id="title-stellar">Stellar Aquarium</h2><p>一款区域放置策略卡牌游戏。玩家收集鱼类、策划展览，并通过摆放决策获取积分。</p></div>
+          <div class="project-cover" style="--cover:#244654"><img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/cover.png" alt="Stellar Aquarium 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">游戏设计 · 策略桌游</p>
+            <h3 id="title-stellar">Stellar Aquarium</h3>
+            <p>一款区域放置策略卡牌游戏。玩家收集鱼类、策划展览，并通过摆放决策获取积分。</p>
+            <p class="project-links"><a href="#work/stellar">作品介绍页</a></p>
+          </div>
         </article>
-        <article class="project" id="project-comet" data-tags="personal itch" aria-labelledby="title-comet">
-          <div class="project-cover" style="--cover:#353550"><img src="https://img.itch.zone/aW1nLzYxNzcwMDEuanBn/original/ediv2a.jpg" alt="Comet 项目画面" decoding="async" loading="lazy"></div>
-          <div class="project-copy"><p class="meta">主美 · 游戏设计</p><h2 id="title-comet">Comet</h2><p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p><p><a href="https://zihao-liu.itch.io/comet">itch.io 下载页</a></p></div>
-        </article>
-        <article class="project" id="project-fish" data-tags="itch" aria-labelledby="title-fish">
-          <div class="project-cover" style="--cover:#27565a"><img src="https://img.itch.zone/aW1nLzI1NzYxMzQyLnBuZw==/original/Tsz2nL.png" alt="Walking Fish 项目画面" decoding="async" loading="lazy"></div>
-          <div class="project-copy"><p class="meta">Aalto Winter School · 游戏原型</p><h2 id="title-fish">Walking Fish</h2><p>为 Aalto Winter School 制作的小游戏，玩家操控一条能够行走、冲浪和跳跃的鱼。itch.io 页面标注了代码使用 AI 辅助。</p><p><a href="https://gu0za.itch.io/walking-fish">itch.io 下载页</a></p></div>
-        </article>
-        <article class="project" id="project-slime" data-tags="itch" aria-labelledby="title-slime">
-          <div class="project-cover" style="--cover:#385839"><img src="https://img.itch.zone/aW1nLzY0ODc5MDYucG5n/original/DDXQe9.png" alt="Slime in the Box 项目画面" decoding="async" loading="lazy"></div>
-          <div class="project-copy"><p class="meta">制作人 · 设计 · 美术与 UI/UX</p><h2 id="title-slime">Slime in the Box</h2><p>为 The Indie Tales Jam 制作的策略解谜游戏，围绕史莱姆吞噬和攻击力取舍展开。</p><p><a href="https://gu0za.itch.io/slimeinabox">itch.io 下载页</a></p></div>
-        </article>
+        </section>
       </div>
       <aside class="project-index" aria-labelledby="index-title">
         <h2 id="index-title">作品索引</h2>
         <ol>
-          <li data-project="ann"><button type="button" aria-controls="project-ann">Ann’s Parlor</button></li>
           <li data-project="yao"><button type="button" aria-controls="project-yao">降妖散记</button></li>
-          <li data-project="lizard"><button type="button" aria-controls="project-lizard">蜥武士奇谭</button></li>
-          <li data-project="stellar"><button type="button" aria-controls="project-stellar">Stellar Aquarium</button></li>
+          <li data-project="ann"><button type="button" aria-controls="project-ann">Ann’s Parlor</button></li>
+          <li data-project="maomao"><button type="button" aria-controls="project-maomao">MAOMAO</button></li>
+          <li data-project="blue"><button type="button" aria-controls="project-blue">The Blue Unseen</button></li>
           <li data-project="comet"><button type="button" aria-controls="project-comet">Comet</button></li>
-          <li data-project="fish"><button type="button" aria-controls="project-fish">Walking Fish</button></li>
           <li data-project="slime"><button type="button" aria-controls="project-slime">Slime in the Box</button></li>
+          <li data-project="pig"><button type="button" aria-controls="project-pig">回旋猪猪镖</button></li>
+          <li data-project="lizard"><button type="button" aria-controls="project-lizard">蜥武士奇谭</button></li>
+          <li data-project="whatsnext"><button type="button" aria-controls="project-whatsnext">然后捏？</button></li>
+          <li data-project="counterclockwise"><button type="button" aria-controls="project-counterclockwise">Counterclockwise 逆时针</button></li>
+          <li data-project="fish"><button type="button" aria-controls="project-fish">Walking Fish</button></li>
+          <li data-project="garden"><button type="button" aria-controls="project-garden">Secret Garden</button></li>
+          <li data-project="delivery"><button type="button" aria-controls="project-delivery">Delivery Survival</button></li>
+          <li data-project="computer"><button type="button" aria-controls="project-computer">我的电脑（绿化版）</button></li>
+          <li data-project="seal"><button type="button" aria-controls="project-seal">Sliding Seal</button></li>
+          <li data-project="stellar"><button type="button" aria-controls="project-stellar">Stellar Aquarium</button></li>
         </ol>
       </aside>
+    </div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-yao" data-view="work/yao" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/indie">返回独立游戏</a>
+      <h1 tabindex="-1">降妖散记</h1>
+      <p class="meta">独立游戏 · Steam</p>
+      <p>五人团队开发的国风卡组构筑游戏，Steam 销量超过 80,000 份。我负责幼龙角色「小雨」的牌组设计，以远古龙牌和法术牌组之间的切换表现角色特性。</p>
+      <p class="project-links"><a href="https://store.steampowered.com/app/1915510/">Steam 商店页</a></p>
+    </div>
+    <div class="project-cover" style="--cover:#493a28"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1915510/e9bd4c56f88da596de468c52b648fcf878de3956/header.jpg" alt="降妖散记 项目画面" decoding="async" loading="lazy"></div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-ann" data-view="work/ann" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/indie">返回独立游戏</a>
+      <h1 tabindex="-1">Ann’s Parlor</h1>
+      <p class="meta">独立游戏 · Steam</p>
+      <p>女巫安在沉睡多年后回到小屋，通过水晶球为来访者解读命运，玩家的选择会改变他们的故事。</p>
+      <p class="project-links"><a href="https://store.steampowered.com/app/4140580/">Steam 商店页</a></p>
+    </div>
+    <div class="work-boards" aria-label="Ann’s Parlor 作品排版">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/cover.png" alt="Ann’s Parlor 原作品集封面" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/10.png" alt="Ann’s Parlor 作品排版第 1 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/11.png" alt="Ann’s Parlor 作品排版第 2 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/12.png" alt="Ann’s Parlor 作品排版第 3 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/13.png" alt="Ann’s Parlor 作品排版第 4 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/14.png" alt="Ann’s Parlor 作品排版第 5 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/15.png" alt="Ann’s Parlor 作品排版第 6 页" loading="lazy" decoding="async">
+    </div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-maomao" data-view="work/maomao" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">MAOMAO</h1>
+      <p class="meta">Game Jam · 节奏游戏</p>
+      <p>围绕「Full Circle」主题制作的猫咪迪斯科节奏游戏。玩家跟着节拍按下空格。</p>
+      <p class="project-links"><a href="https://gu0za.itch.io/maomao">itch.io 下载与试玩</a></p>
+    </div>
+    <div class="project-cover" style="--cover:#2a292c"><img src="https://img.itch.zone/aW1nLzMyMzA5NzYzLnBuZw%3D%3D/original/2WoKw2.png" alt="MAOMAO 项目画面" decoding="async" loading="lazy"></div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-blue" data-view="work/blue" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">The Blue Unseen</h1>
+      <p class="meta">Nimble Game Jam · 深海探索</p>
+      <p>在黑暗海域寻找光源。游动能照亮周围，也会引来潜伏的生物。</p>
+      <p class="project-links"><a href="https://tinydove.itch.io/the-blue-unseen">itch.io 网页试玩</a></p>
+    </div>
+    <div class="project-cover" style="--cover:#2a292c"><img src="https://img.itch.zone/aW1nLzI5OTM3NTE1LnBuZw%3D%3D/original/jhIRox.png" alt="The Blue Unseen 项目画面" decoding="async" loading="lazy"></div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-comet" data-view="work/comet" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">Comet</h1>
+      <p class="meta">主美 · 游戏设计</p>
+      <p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p>
+      <p class="project-links"><a href="https://zihao-liu.itch.io/comet">itch.io 下载页</a></p>
+    </div>
+    <div class="project-cover" style="--cover:#353550"><img src="https://img.itch.zone/aW1nLzYxNzcwMDEuanBn/original/ediv2a.jpg" alt="Comet 项目画面" decoding="async" loading="lazy"></div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-slime" data-view="work/slime" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">Slime in the Box</h1>
+      <p class="meta">制作人 · 设计 · 美术与 UI/UX</p>
+      <p>为 The Indie Tales Jam 制作的策略解谜游戏，围绕史莱姆吞噬和攻击力取舍展开。</p>
+      <p class="project-links"><a href="https://gu0za.itch.io/slimeinabox">itch.io 下载页</a></p>
+    </div>
+    <div class="project-cover" style="--cover:#385839"><img src="https://img.itch.zone/aW1nLzY0ODc5MDYucG5n/original/DDXQe9.png" alt="Slime in the Box 项目画面" decoding="async" loading="lazy"></div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-pig" data-view="work/pig" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">回旋猪猪镖</h1>
+      <p class="meta">独立小游戏</p>
+      <p>用回旋镖进行挑战的小游戏。</p>
+      <p class="project-links"><a href="https://gu0za.itch.io/rondopiggy">itch.io 下载页</a></p>
+    </div>
+    <div class="project-cover" style="--cover:#2a292c"><img src="https://img.itch.zone/aW1nLzEwMzI2Njg2LnBuZw%3D%3D/original/%2F%2BzLJV.png" alt="回旋猪猪镖 项目画面" decoding="async" loading="lazy"></div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-lizard" data-view="work/lizard" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">蜥武士奇谭</h1>
+      <p class="meta">制作人 · 主设计师</p>
+      <p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带队在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p>
+      <p class="project-links"><a href="https://gu0za.itch.io/tale-of-lizard-samurai">itch.io 下载页</a></p>
+    </div>
+    <div class="work-boards" aria-label="蜥武士奇谭 作品排版">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/cover.png" alt="蜥武士奇谭 原作品集封面" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/17.png" alt="蜥武士奇谭 作品排版第 1 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/18.png" alt="蜥武士奇谭 作品排版第 2 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/19.png" alt="蜥武士奇谭 作品排版第 3 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/20.png" alt="蜥武士奇谭 作品排版第 4 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/21.png" alt="蜥武士奇谭 作品排版第 5 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/04_Tale%20of%20Lizard%20Samurai/22.png" alt="蜥武士奇谭 作品排版第 6 页" loading="lazy" decoding="async">
+    </div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-whatsnext" data-view="work/whatsnext" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">然后捏？</h1>
+      <p class="meta">制作人 · 2022 CIGA Game Jam</p>
+      <p>通过点击探索魔术师帽子里的意外发现。</p>
+      <p class="project-links"><a href="https://gu0za.itch.io/whatsnext">itch.io 下载页</a></p>
+    </div>
+
+  </main>
+
+  <main class="wrap work-view" id="view-work-counterclockwise" data-view="work/counterclockwise" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">Counterclockwise 逆时针</h1>
+      <p class="meta">UCSC · 2D 像素解谜</p>
+      <p>围绕时间旅行展开的像素解谜游戏，由加州大学圣克鲁兹分校的学生团队制作。</p>
+      <p class="project-links"><a href="https://n04hj.itch.io/counterclockwise">itch.io 下载页</a></p>
+    </div>
+
+  </main>
+
+  <main class="wrap work-view" id="view-work-fish" data-view="work/fish" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">Walking Fish</h1>
+      <p class="meta">Aalto Winter School · 游戏原型</p>
+      <p>为 Aalto Winter School 制作的小游戏，玩家操控一条能够行走、冲浪和跳跃的鱼。itch.io 页面标注了代码使用 AI 辅助。</p>
+      <p class="project-links"><a href="https://gu0za.itch.io/walking-fish">itch.io 下载页</a></p>
+    </div>
+    <div class="project-cover" style="--cover:#27565a"><img src="https://img.itch.zone/aW1nLzI1NzYxMzQyLnBuZw==/original/Tsz2nL.png" alt="Walking Fish 项目画面" decoding="async" loading="lazy"></div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-garden" data-view="work/garden" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">Secret Garden</h1>
+      <p class="meta">UI 设计 · 美术指导</p>
+      <p>跟随进入梦境的小女孩，探索以关卡设计为核心的网页小游戏。</p>
+      <p class="project-links"><a href="https://glucose-one.itch.io/secret-garden">itch.io 网页试玩</a></p>
+    </div>
+
+  </main>
+
+  <main class="wrap work-view" id="view-work-delivery" data-view="work/delivery" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">Delivery Survival</h1>
+      <p class="meta">2D · 单人游戏</p>
+      <p>与 Cetacean 合作制作的 2D 休闲游戏，可在 Windows 游玩。</p>
+      <p class="project-links"><a href="https://jingyu1999.itch.io/delivery-survival">itch.io 下载页</a></p>
+    </div>
+
+  </main>
+
+  <main class="wrap work-view" id="view-work-computer" data-view="work/computer" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">我的电脑（绿化版）</h1>
+      <p class="meta">Global Game Jam 2022</p>
+      <p>一款点击互动游戏，以逐渐被广告挤满的电脑讽刺免费软件的商业化体验。</p>
+      <p class="project-links"><a href="https://claude-jhin.itch.io/mycomputer">itch.io 下载页</a></p>
+    </div>
+
+  </main>
+
+  <main class="wrap work-view" id="view-work-seal" data-view="work/seal" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">Sliding Seal</h1>
+      <p class="meta">图形与美术 · 网页小游戏</p>
+      <p>让在冰面上滑行的海豹跳过冰块，尽可能滑得更远。</p>
+      <p class="project-links"><a href="https://glucose-one.itch.io/sliding-seal">itch.io 网页试玩</a></p>
+    </div>
+
+  </main>
+
+  <main class="wrap work-view" id="view-work-stellar" data-view="work/stellar" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/personal">返回个人项目</a>
+      <h1 tabindex="-1">Stellar Aquarium</h1>
+      <p class="meta">游戏设计 · 策略桌游</p>
+      <p>一款区域放置策略卡牌游戏。玩家收集鱼类、策划展览，并通过摆放决策获取积分。</p>
+    </div>
+    <div class="work-boards" aria-label="Stellar Aquarium 作品排版">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/cover.png" alt="Stellar Aquarium 原作品集封面" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/3.png" alt="Stellar Aquarium 作品排版第 1 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/4.png" alt="Stellar Aquarium 作品排版第 2 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/5.png" alt="Stellar Aquarium 作品排版第 3 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/6.png" alt="Stellar Aquarium 作品排版第 4 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/7.png" alt="Stellar Aquarium 作品排版第 5 页" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/02_Stellar%20Aquarium/8.png" alt="Stellar Aquarium 作品排版第 6 页" loading="lazy" decoding="async">
     </div>
   </main>
 
@@ -507,6 +849,7 @@
     const views = [...document.querySelectorAll('[data-view]')];
     const filterLinks = [...document.querySelectorAll('[data-filter]')];
     const cards = [...document.querySelectorAll('.project')];
+    const projectGroups = [...document.querySelectorAll('[data-project-group]')];
     const indexRows = [...document.querySelectorAll('[data-project]')];
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const mobile = matchMedia('(max-width: 48rem)');
@@ -539,9 +882,11 @@
     }
 
     function renderRoute(focusHeading = false) {
-      const [name, requestedFilter] = location.hash.slice(1).split('/');
-      const selectedView = views.find(view => view.dataset.view === name) || views[0];
-      const selectedFilter = filterLinks.some(link => link.dataset.filter === requestedFilter) ? requestedFilter : 'all';
+      const [name, slug] = location.hash.slice(1).split('/');
+      const viewName = name === 'work' ? `${name}/${slug}` : name;
+      const selectedView = views.find(view => view.dataset.view === viewName) || views[0];
+      const requestedFilter = slug === 'itch' ? 'personal' : slug;
+      const selectedFilter = name === 'projects' && filterLinks.some(link => link.dataset.filter === requestedFilter) ? requestedFilter : 'all';
       const viewChanged = activeView !== selectedView;
       const filterChanged = activeFilter !== selectedFilter;
       activeView = selectedView;
@@ -550,6 +895,9 @@
       for (const link of filterLinks) {
         if (link.dataset.filter === selectedFilter) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
+      }
+      for (const group of projectGroups) {
+        group.hidden = selectedFilter !== 'all' && group.dataset.projectGroup !== selectedFilter;
       }
       for (const [position, card] of cards.entries()) {
         card.hidden = selectedFilter !== 'all' && !card.dataset.tags.split(' ').includes(selectedFilter);
