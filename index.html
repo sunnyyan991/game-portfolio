@@ -194,7 +194,16 @@
     .project { scroll-margin-top: 2rem; min-width: 0; }
     .project-cover { display: grid; place-items: center; aspect-ratio: 16 / 8.5; background: var(--cover); overflow: hidden; color: white; }
     .project-cover img { width: 100%; height: 100%; object-fit: contain; }
-    .itch-list-cover { width: min(100%, 26rem); aspect-ratio: 315 / 250; background: transparent; }
+    .itch-project-overview {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: clamp(.85rem, 3vw, 2rem);
+    }
+    .itch-list-cover { aspect-ratio: 1; background: var(--surface); }
+    .itch-project-description { min-width: 0; overflow-wrap: anywhere; }
+    .itch-project-description h3 { font-size: clamp(1.05rem, 2.4vw, 1.65rem); line-height: 1.3; }
+    .itch-project-description p { margin-top: .55rem; color: var(--muted); }
     .label-cover span { font-size: clamp(2rem,6vw,5rem); line-height: 1.05; font-weight: 650; letter-spacing: -.06em; padding: 1rem; text-align: center; }
     .project-copy { display: grid; gap: .7rem; padding: 1rem 0 1.3rem; border-bottom: 1px solid var(--line); }
     .project-copy p { max-width: 58ch; }
@@ -471,29 +480,41 @@
             <a href="https://gu0za.itch.io/">进入我的 itch.io 主页</a>
           </header>
         <article class="project" id="project-maomao" data-tags="itch" aria-labelledby="title-maomao">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzMyMzEyMjU3LnBuZw==/315x250%23c/g4SM8v.png" alt="MAOMAO 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzMyMzEyMjU3LnBuZw==/315x250%23c/g4SM8v.png" alt="MAOMAO 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-maomao">MAOMAO</h3>
+              <p>围绕「Full Circle」主题制作的猫咪迪斯科节奏游戏。玩家跟着节拍按下空格。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">Game Jam · 节奏游戏</p>
-            <h3 id="title-maomao">MAOMAO</h3>
-            <p>围绕「Full Circle」主题制作的猫咪迪斯科节奏游戏。玩家跟着节拍按下空格。</p>
             <p class="project-links"><a href="#work/maomao">作品介绍页</a><a href="https://gu0za.itch.io/maomao">itch.io 下载与试玩</a></p>
           </div>
         </article>
         <article class="project" id="project-blue" data-tags="itch" aria-labelledby="title-blue">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzI5OTIyNTI5LnBuZw==/315x250%23c/QlNi28.png" alt="The Blue Unseen 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzI5OTIyNTI5LnBuZw==/315x250%23c/QlNi28.png" alt="The Blue Unseen 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-blue">The Blue Unseen</h3>
+              <p>在黑暗海域寻找光源。游动能照亮周围，也会引来潜伏的生物。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">Nimble Game Jam · 深海探索</p>
-            <h3 id="title-blue">The Blue Unseen</h3>
-            <p>在黑暗海域寻找光源。游动能照亮周围，也会引来潜伏的生物。</p>
             <p class="project-links"><a href="#work/blue">作品介绍页</a><a href="https://tinydove.itch.io/the-blue-unseen">itch.io 网页试玩</a></p>
           </div>
         </article>
         <article class="project" id="project-comet" data-tags="itch" aria-labelledby="title-comet">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzYxODU2NzcuanBn/315x250%23c/kshZNo.jpg" alt="Comet 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzYxODU2NzcuanBn/315x250%23c/kshZNo.jpg" alt="Comet 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-comet">Comet</h3>
+              <p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">主美 · 游戏设计</p>
-            <h3 id="title-comet">Comet</h3>
-            <p>改编自安徒生童话的像素叙事游戏，讲述小女孩与夜莺追逐彗星的故事，获该届毕业设计最佳美术奖。</p>
             <p class="project-links"><a href="#work/comet">作品介绍页</a><a href="https://zihao-liu.itch.io/comet">itch.io 下载页</a></p>
             <details class="project-expander" data-work-detail="comet">
               <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
@@ -501,20 +522,28 @@
           </div>
         </article>
         <article class="project" id="project-slime" data-tags="itch" aria-labelledby="title-slime">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzY0ODg1NDgucG5n/315x250%23c/ciNF5X.png" alt="Slime in the Box 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzY0ODg1NDgucG5n/315x250%23c/ciNF5X.png" alt="Slime in the Box 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-slime">Slime in the Box</h3>
+              <p>为 The Indie Tales Jam 制作的策略解谜游戏，围绕史莱姆吞噬和攻击力取舍展开。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">制作人 · 设计 · 美术与 UI/UX</p>
-            <h3 id="title-slime">Slime in the Box</h3>
-            <p>为 The Indie Tales Jam 制作的策略解谜游戏，围绕史莱姆吞噬和攻击力取舍展开。</p>
             <p class="project-links"><a href="#work/slime">作品介绍页</a><a href="https://gu0za.itch.io/slimeinabox">itch.io 下载页</a></p>
           </div>
         </article>
         <article class="project" id="project-pig" data-tags="itch" aria-labelledby="title-pig">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzEwMzI2NTcwLnBuZw==/315x250%23c/auSfg4.png" alt="回旋猪猪镖 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzEwMzI2NTcwLnBuZw==/315x250%23c/auSfg4.png" alt="回旋猪猪镖 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-pig">回旋猪猪镖</h3>
+              <p>用回旋镖进行挑战的小游戏。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">独立小游戏</p>
-            <h3 id="title-pig">回旋猪猪镖</h3>
-            <p>用回旋镖进行挑战的小游戏。</p>
             <p class="project-links"><a href="#work/pig">作品介绍页</a><a href="https://gu0za.itch.io/rondopiggy">itch.io 下载页</a></p>
             <details class="project-expander" data-work-detail="pig">
               <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
@@ -522,11 +551,15 @@
           </div>
         </article>
         <article class="project" id="project-lizard" data-tags="itch" aria-labelledby="title-lizard">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzI0OTYzNDk0LnBuZw==/315x250%23c/V9UGrV.png" alt="蜥武士奇谭 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzI0OTYzNDk0LnBuZw==/315x250%23c/V9UGrV.png" alt="蜥武士奇谭 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-lizard">蜥武士奇谭</h3>
+              <p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带队在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">制作人 · 主设计师</p>
-            <h3 id="title-lizard">蜥武士奇谭</h3>
-            <p>武士转生为蜥蜴，在微观世界踏上复仇之路。我带队在两周内完成作品，获得哔哩哔哩校园 Demo 大赛金奖、导师选择奖和最佳人气奖。</p>
             <p class="project-links"><a href="#work/lizard">作品介绍页</a><a href="https://gu0za.itch.io/tale-of-lizard-samurai">itch.io 下载页</a></p>
             <details class="project-expander" data-work-detail="lizard">
               <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
@@ -534,65 +567,93 @@
           </div>
         </article>
         <article class="project" id="project-whatsnext" data-tags="itch" aria-labelledby="title-whatsnext">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzkyOTc2MjMucG5n/315x250%23c/i87nfz.png" alt="然后捏？ 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzkyOTc2MjMucG5n/315x250%23c/i87nfz.png" alt="然后捏？ 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-whatsnext">然后捏？</h3>
+              <p>通过点击探索魔术师帽子里的意外发现。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">制作人 · 2022 CIGA Game Jam</p>
-            <h3 id="title-whatsnext">然后捏？</h3>
-            <p>通过点击探索魔术师帽子里的意外发现。</p>
             <p class="project-links"><a href="#work/whatsnext">作品介绍页</a><a href="https://gu0za.itch.io/whatsnext">itch.io 下载页</a></p>
           </div>
         </article>
         <article class="project" id="project-counterclockwise" data-tags="itch" aria-labelledby="title-counterclockwise">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzkxNTEyODkucG5n/315x250%23c/0WGdqV.png" alt="Counterclockwise 逆时针 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzkxNTEyODkucG5n/315x250%23c/0WGdqV.png" alt="Counterclockwise 逆时针 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-counterclockwise">Counterclockwise 逆时针</h3>
+              <p>围绕时间旅行展开的像素解谜游戏，由加州大学圣克鲁兹分校的学生团队制作。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">UCSC · 2D 像素解谜</p>
-            <h3 id="title-counterclockwise">Counterclockwise 逆时针</h3>
-            <p>围绕时间旅行展开的像素解谜游戏，由加州大学圣克鲁兹分校的学生团队制作。</p>
             <p class="project-links"><a href="#work/counterclockwise">作品介绍页</a><a href="https://n04hj.itch.io/counterclockwise">itch.io 下载页</a></p>
           </div>
         </article>
         <article class="project" id="project-fish" data-tags="itch" aria-labelledby="title-fish">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzI1NzYxMjY3LnBuZw==/315x250%23c/Y%2BiacM.png" alt="Walking Fish 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzI1NzYxMjY3LnBuZw==/315x250%23c/Y%2BiacM.png" alt="Walking Fish 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-fish">Walking Fish</h3>
+              <p>为 Aalto Winter School 制作的小游戏，玩家操控一条能够行走、冲浪和跳跃的鱼。itch.io 页面标注了代码使用 AI 辅助。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">Aalto Winter School · 游戏原型</p>
-            <h3 id="title-fish">Walking Fish</h3>
-            <p>为 Aalto Winter School 制作的小游戏，玩家操控一条能够行走、冲浪和跳跃的鱼。itch.io 页面标注了代码使用 AI 辅助。</p>
             <p class="project-links"><a href="#work/fish">作品介绍页</a><a href="https://gu0za.itch.io/walking-fish">itch.io 下载页</a></p>
           </div>
         </article>
         <article class="project" id="project-garden" data-tags="itch" aria-labelledby="title-garden">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzM1ODQyODQuanBn/315x250%23c/7Agysk.jpg" alt="Secret Garden 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzM1ODQyODQuanBn/315x250%23c/7Agysk.jpg" alt="Secret Garden 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-garden">Secret Garden</h3>
+              <p>跟随进入梦境的小女孩，探索以关卡设计为核心的网页小游戏。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">UI 设计 · 美术指导</p>
-            <h3 id="title-garden">Secret Garden</h3>
-            <p>跟随进入梦境的小女孩，探索以关卡设计为核心的网页小游戏。</p>
             <p class="project-links"><a href="#work/garden">作品介绍页</a><a href="https://glucose-one.itch.io/secret-garden">itch.io 网页试玩</a></p>
           </div>
         </article>
         <article class="project" id="project-delivery" data-tags="itch" aria-labelledby="title-delivery">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzYxODE2MTQucG5n/315x250%23c/5IFAOO.png" alt="Delivery Survival 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzYxODE2MTQucG5n/315x250%23c/5IFAOO.png" alt="Delivery Survival 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-delivery">Delivery Survival</h3>
+              <p>与 Cetacean 合作制作的 2D 休闲游戏，可在 Windows 游玩。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">2D · 单人游戏</p>
-            <h3 id="title-delivery">Delivery Survival</h3>
-            <p>与 Cetacean 合作制作的 2D 休闲游戏，可在 Windows 游玩。</p>
             <p class="project-links"><a href="#work/delivery">作品介绍页</a><a href="https://jingyu1999.itch.io/delivery-survival">itch.io 下载页</a></p>
           </div>
         </article>
         <article class="project" id="project-computer" data-tags="itch" aria-labelledby="title-computer">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzc5NTQ3MzkucG5n/315x250%23c/aQSiOb.png" alt="我的电脑（绿化版） 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzc5NTQ3MzkucG5n/315x250%23c/aQSiOb.png" alt="我的电脑（绿化版） 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-computer">我的电脑（绿化版）</h3>
+              <p>一款点击互动游戏，以逐渐被广告挤满的电脑讽刺免费软件的商业化体验。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">Global Game Jam 2022</p>
-            <h3 id="title-computer">我的电脑（绿化版）</h3>
-            <p>一款点击互动游戏，以逐渐被广告挤满的电脑讽刺免费软件的商业化体验。</p>
             <p class="project-links"><a href="#work/computer">作品介绍页</a><a href="https://claude-jhin.itch.io/mycomputer">itch.io 下载页</a></p>
           </div>
         </article>
         <article class="project" id="project-seal" data-tags="itch" aria-labelledby="title-seal">
-          <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzM0NzY3MDguanBn/315x250%23c/pvYq1P.jpg" alt="Sliding Seal 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+          <div class="itch-project-overview">
+            <div class="project-cover itch-list-cover"><img src="https://img.itch.zone/aW1nLzM0NzY3MDguanBn/315x250%23c/pvYq1P.jpg" alt="Sliding Seal 封面" width="315" height="250" decoding="async" loading="lazy"></div>
+            <div class="itch-project-description">
+              <h3 id="title-seal">Sliding Seal</h3>
+              <p>让在冰面上滑行的海豹跳过冰块，尽可能滑得更远。</p>
+            </div>
+          </div>
           <div class="project-copy">
             <p class="meta">图形与美术 · 网页小游戏</p>
-            <h3 id="title-seal">Sliding Seal</h3>
-            <p>让在冰面上滑行的海豹跳过冰块，尽可能滑得更远。</p>
             <p class="project-links"><a href="#work/seal">作品介绍页</a><a href="https://glucose-one.itch.io/sliding-seal">itch.io 网页试玩</a></p>
           </div>
         </article>
