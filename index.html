@@ -113,6 +113,16 @@
     .summary-row dt { font-weight: 500; }
     .summary-date { color: var(--muted); font-size: .875rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .education-en { display: block; margin-top: .2rem; font-size: .875rem; font-weight: 400; line-height: 1.5; color: var(--muted); }
+    .ranking-slot { grid-column: 1 / -1; }
+    .education-rankings { margin-top: .55rem; font-size: .875rem; font-weight: 400; }
+    .ranking-highlight { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .55rem; text-decoration: none; }
+    .ranking-highlight strong { font-size: 1rem; font-weight: 700; }
+    .ranking-highlight span { color: var(--muted); }
+    .ranking-highlight:hover, .ranking-highlight:focus-visible { text-decoration: underline; }
+    .ranking-details { margin-top: .25rem; color: var(--muted); }
+    .ranking-details summary { width: fit-content; cursor: pointer; }
+    .ranking-details ul { margin: .35rem 0 0; padding-inline-start: 1.15rem; }
+    .ranking-details li + li { margin-top: .15rem; }
     .category-list, .project-index ol, .filters { padding: 0; margin: 0; list-style: none; }
     .category-directory { grid-column: 1 / -1; min-width: 0; }
     .category-directory > h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); margin-bottom: 1.15rem; }
@@ -211,8 +221,32 @@
       <section>
         <h2>教育背景</h2>
         <dl class="summary-entries">
-          <div class="summary-row"><dt><span>阿尔托大学 · 游戏设计与开发硕士（在读）<span class="education-en" lang="en">Aalto University · MA in Game Design and Development</span></span></dt><dd class="summary-date"><time datetime="2026">2026</time>–<time datetime="2028">2028</time></dd></div>
-          <div class="summary-row"><dt><span>加州大学圣克鲁兹分校 · 游戏与可玩媒体学士<span class="education-en" lang="en">University of California, Santa Cruz · BA in Art &amp; Design: Games &amp; Playable Media</span></span></dt><dd class="summary-date"><time datetime="2017">2017</time>–<time datetime="2021">2021</time></dd></div>
+          <div class="summary-row"><dt><span>阿尔托大学 · 游戏设计与开发硕士（在读）<span class="education-en" lang="en">Aalto University · MA in Game Design and Development</span></span></dt><dd class="summary-date"><time datetime="2026">2026</time>–<time datetime="2028">2028</time></dd>
+            <dd class="ranking-slot"><div class="education-rankings">
+              <a class="ranking-highlight" href="https://www.aalto.fi/en/news/aalto-universitys-art-design-ranked-9th-in-the-world"><strong>全球第 9</strong><span>QS 艺术与设计 2026</span></a>
+              <details class="ranking-details">
+                <summary>更多排名</summary>
+                <ul>
+                  <li><a href="https://www.topuniversities.com/universities/aalto-university">QS 世界大学排名 2027 · 并列第 126</a></li>
+                  <li><a href="https://www.mastersportal.com/rankings-reviews/18/aalto-university.html">U.S. News 全球大学排名 2026–27 · 第 290</a></li>
+                  <li><a href="https://edurank.org/uni/aalto-university/rankings/">EduRank 游戏设计与开发研究 2026 · 芬兰第 2、全球第 141</a></li>
+                </ul>
+              </details>
+            </div></dd></div>
+          <div class="summary-row"><dt><span>加州大学圣克鲁兹分校 · 游戏与可玩媒体学士<span class="education-en" lang="en">University of California, Santa Cruz · BA in Art &amp; Design: Games &amp; Playable Media</span></span></dt><dd class="summary-date"><time datetime="2017">2017</time>–<time datetime="2021">2021</time></dd>
+            <dd class="ranking-slot"><div class="education-rankings">
+              <a class="ranking-highlight" href="https://www.animationcareerreview.com/articles/top-20-game-design-bachelors-arts-ba-degree-programs-2026-college-rankings"><strong>美国第 3</strong><span>游戏设计 BA · Animation Career Review 2026</span></a>
+              <details class="ranking-details">
+                <summary>更多排名</summary>
+                <ul>
+                  <li><a href="https://news.ucsc.edu/2026/09/uc-santa-cruz-ranks-among-top-50-public-universities-in-u-s-news-best-colleges-rankings">U.S. News 美国公立大学 2027 · 第 50</a></li>
+                  <li><a href="https://opencollegedata.org/colleges/university-of-california-santa-cruz/">U.S. News 美国综合大学 2027 · 第 109</a></li>
+                  <li><a href="https://www.ucsc.edu/about/achievements-facts-and-figures/">U.S. News 美国游戏与模拟开发 2024 · 第 5</a></li>
+                  <li><a href="https://www.topuniversities.com/universities/university-california-santa-cruz">QS 世界大学排名 2027 · 并列第 458</a></li>
+                  <li><a href="https://www.topuniversities.com/university-subject-rankings/art-design">QS 艺术与设计 2026 · 未查到公开名次</a></li>
+                </ul>
+              </details>
+            </div></dd></div>
         </dl>
       </section>
       <section>
@@ -335,12 +369,36 @@
         <article class="entry">
           <h3>阿尔托大学</h3>
           <p class="education-en" lang="en">Aalto University · MA in Game Design and Development</p>
+          <div class="education-rankings">
+              <a class="ranking-highlight" href="https://www.aalto.fi/en/news/aalto-universitys-art-design-ranked-9th-in-the-world"><strong>全球第 9</strong><span>QS 艺术与设计 2026</span></a>
+              <details class="ranking-details">
+                <summary>更多排名</summary>
+                <ul>
+                  <li><a href="https://www.topuniversities.com/universities/aalto-university">QS 世界大学排名 2027 · 并列第 126</a></li>
+                  <li><a href="https://www.mastersportal.com/rankings-reviews/18/aalto-university.html">U.S. News 全球大学排名 2026–27 · 第 290</a></li>
+                  <li><a href="https://edurank.org/uni/aalto-university/rankings/">EduRank 游戏设计与开发研究 2026 · 芬兰第 2、全球第 141</a></li>
+                </ul>
+              </details>
+            </div>
           <p class="meta">游戏设计与开发硕士 · 芬兰埃斯波 · 2026–2028（预计）</p>
           <p>游戏设计与开发、游戏与 AI、项目实践。</p>
         </article>
         <article class="entry">
           <h3>加州大学圣克鲁兹分校</h3>
           <p class="education-en" lang="en">University of California, Santa Cruz · BA in Art &amp; Design: Games &amp; Playable Media</p>
+          <div class="education-rankings">
+              <a class="ranking-highlight" href="https://www.animationcareerreview.com/articles/top-20-game-design-bachelors-arts-ba-degree-programs-2026-college-rankings"><strong>美国第 3</strong><span>游戏设计 BA · Animation Career Review 2026</span></a>
+              <details class="ranking-details">
+                <summary>更多排名</summary>
+                <ul>
+                  <li><a href="https://news.ucsc.edu/2026/09/uc-santa-cruz-ranks-among-top-50-public-universities-in-u-s-news-best-colleges-rankings">U.S. News 美国公立大学 2027 · 第 50</a></li>
+                  <li><a href="https://opencollegedata.org/colleges/university-of-california-santa-cruz/">U.S. News 美国综合大学 2027 · 第 109</a></li>
+                  <li><a href="https://www.ucsc.edu/about/achievements-facts-and-figures/">U.S. News 美国游戏与模拟开发 2024 · 第 5</a></li>
+                  <li><a href="https://www.topuniversities.com/universities/university-california-santa-cruz">QS 世界大学排名 2027 · 并列第 458</a></li>
+                  <li><a href="https://www.topuniversities.com/university-subject-rankings/art-design">QS 艺术与设计 2026 · 未查到公开名次</a></li>
+                </ul>
+              </details>
+            </div>
           <p class="meta">游戏与可玩媒体学士 · 美国圣克鲁兹 · 2017–2021</p>
           <p>院长嘉许名单、毕业设计视觉艺术奖。学习游戏历史、游戏设计、交互设计与数字媒体。</p>
         </article>
