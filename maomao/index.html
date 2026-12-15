@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAOMAO 开发复盘</title>
+<meta name="claude:search" content="一款猫咪 meme MV 音游 Game Jam 项目的开发过程复盘。按天列出时间线，并分块介绍用 AI 搭起来的各条管线：玩法原型、效果图、3D 建模、音乐、谱面编辑器、性能优化和自动发布。深紫夜色底配霓虹粉和青色，穿插游戏截图。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 作品集案例复盘，自信但每句有出处；像一张夜场演出的节目单。
+IDEA: 游戏自己的 Y2K 迪斯科夜：深紫底、霓虹判定圈、计分字。
+PICTURE: 首屏是一叠倾斜的游戏截图拼贴，外面套一个缩圈。
+COLOUR and TYPE: 深紫 #170c2b 主场，粉 #ff5fa8 辅，青 #52e6ff 点；Baloo 2 数字 + Noto Sans SC。
+LAYOUT: 首屏左文右图，之后整宽色带：分工、工作方式、时间线、管线卡、规则。
+*/
+:root{color-scheme:dark;--bg:#170c2b;--bg2:#21133d;--card:#2a1a4b;--ink:#f4eefc;--mute:#b9abd6;--pink:#ff5fa8;--cyan:#52e6ff;--gold:#ffd23f;--line:#3d2a66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:900;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+.num{font-family:"Baloo 2",sans-serif;font-weight:800}
+.lede{font-size:17px;color:var(--mute);max-width:66ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.tag{display:inline-block;font-size:14px;color:var(--bg);background:var(--cyan);border-radius:99px;padding:2px 12px;margin-bottom:16px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat b{display:block;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--gold)}
+.stat span{font-size:13px;color:var(--mute)}
+.collage{position:relative;aspect-ratio:1/0.82}
+.collage img{position:absolute;width:58%;border-radius:10px;border:3px solid #fff2;box-shadow:0 18px 40px #0009}
+.collage img:nth-child(1){left:0;top:4%;transform:rotate(-6deg)}
+.collage img:nth-child(2){right:0;top:0;transform:rotate(5deg)}
+.collage img:nth-child(3){left:8%;bottom:0;transform:rotate(3deg)}
+.collage img:nth-child(4){right:4%;bottom:6%;transform:rotate(-4deg);z-index:2}
+.ring{position:absolute;inset:6%;border:3px solid var(--pink);border-radius:50%;opacity:.55;animation:shrink 2s ease-in infinite}
+@keyframes shrink{from{transform:scale(1.15);opacity:0}60%{opacity:.6}to{transform:scale(.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+.alt{background:var(--bg2)}
+.nav{position:sticky;top:0;z-index:9;background:#170c2bee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px}
+.nav a:hover,.nav a:focus-visible{background:var(--card);outline:none}
+@media(max-width:900px){.nav{position:static}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td:first-child{font-weight:700;white-space:nowrap}
+.me td:first-child{color:var(--pink)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:24px;align-items:stretch}
+.node{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.node h3{margin-bottom:6px}
+.node p{margin:0;font-size:15px;color:var(--mute)}
+.node.k{border-color:var(--pink)}.node.k h3{color:var(--pink)}
+.lanes{display:grid;gap:8px;margin-top:10px}
+.lane{display:flex;align-items:center;gap:8px;font-size:14px;background:#0002;border-radius:8px;padding:6px 10px}
+.lane i{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none;box-shadow:0 0 8px var(--cyan)}
+.out .node+.node{margin-top:12px}
+.days{display:grid;gap:0;margin-top:24px}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr) 230px;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.day .d{font-size:26px;color:var(--cyan);line-height:1}
+.day .d small{display:block;font-family:"Noto Sans SC";font-size:13px;color:var(--mute);font-weight:400;margin-top:6px}
+.day ul{margin:6px 0 0;padding-left:1.1em}
+.day li{margin:2px 0}
+.bars{font-size:13px;color:var(--mute)}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0}
+.bar span{width:62px;flex:none}
+.bar div{height:10px;border-radius:5px;background:var(--pink)}
+.bar.c div{background:var(--cyan)}
+.bar em{font-style:normal;color:var(--ink)}
+.pipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.pipe{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pipe img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.pipe .b{padding:18px 20px 20px}
+.pipe h3{margin-bottom:8px}
+.pipe h3 small{display:block;font-size:13px;color:var(--cyan);font-weight:500;margin-bottom:4px}
+.pipe p{margin:6px 0;font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.steps span{font-size:13px;background:#0003;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.steps span+span::before{content:"→ ";color:var(--pink)}
+.who{font-size:14px;color:var(--mute);border-left:3px solid var(--pink);padding-left:10px;margin-top:10px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.rule{border-top:3px solid var(--cyan);padding-top:12px}
+.rule p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.cv li{margin:8px 0}
+.check{background:#ffd23f14;border:1px solid #ffd23f55;border-radius:14px;padding:18px 22px}
+.check li{margin:6px 0}
+.check b{color:var(--gold)}
+.note{font-size:13px;color:var(--mute)}
+.flag{color:var(--gold);font-size:13px;font-weight:700;white-space:nowrap}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.hero,.flow{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:90px minmax(0,1fr)}.day .bars{grid-column:2}.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.pipes{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-weight:400}.day{grid-template-columns:minmax(0,1fr)}.day .bars{grid-column:1}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <span class="tag">GN! Jam #18 · Godot 4.7 · 5 人团队</span>
+   <h1>MAOMAO：一周 Jam 里，我怎样指挥一群 AI 线程做出一款猫咪 meme 音游</h1>
+   <p class="lede">「这个世界是由猫运转的」。一首歌，一键空格，每个节拍上猫都在转：转唱片、拍地球、在洗衣机里转、开飞船打星球。我负责玩法概念、分镜、美术方向和手感验收，用 Claude 的协调者加多条并行线程把原型、建模、音乐、编辑器、性能和发布都跑成了管线。</p>
+   <div class="stats">
+    <div class="stat"><b class="num">42</b><span>个 AI 工作线程（11-13 至 11-21）</span></div>
+    <div class="stat"><b class="num">18</b><span>条线程在高峰日 11-15 当天开出</span></div>
+    <div class="stat"><b class="num">+27k</b><span>行改动，我名下 38 次提交</span></div>
+    <div class="stat"><b class="num">3</b><span>个平台自动发布到 itch</span></div>
+   </div>
+  </div>
+  <div class="collage" aria-label="游戏截图拼贴">
+   <img src="img/fever.jpg" alt="迪斯科关 FEVER 段，霓虹网格上的发光猫">
+   <img src="img/kaleido.jpg" alt="飞船关披萨猫万花筒">
+   <img src="img/menu.jpg" alt="主菜单，猫站在黑胶选关转盘上">
+   <img src="img/mash.jpg" alt="拍地球连按段，HIT 提示">
+   <div class="ring"></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="章节">
+ <a href="#team">分工</a><a href="#how">AI 工作方式</a><a href="#timeline">时间线</a><a href="#pipes">AI 管线</a><a href="#rules">约束 AI 的规则</a><a href="../index.html#work/maomao">← 返回作品集</a>
+</nav>
+
+<section class="band alt" id="team">
+ <div class="wrap">
+  <h2>谁做了什么：我出方向和验收，AI 出产物，队友各管一摊</h2>
+  <p class="lede">仓库是公开的 <a href="https://github.com/SonnieSun/gnjam-2026">SonnieSun/gnjam-2026</a>。下表按提交记录和项目线程整理；我名下的提交大多由 Claude 在我的电脑上按我的指令写出，36 次提交说明里带有 Claude 署名。</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>成员</th><th>主要负责</th><th>提交</th></tr></thead>
+   <tbody>
+    <tr class="me"><td>Kisa（我）</td><td>玩法原型和关卡概念、手绘分镜、美术风格（Y2K、低模规范）、手感验收；迪斯科 / 天空 / 电视墙 / 飞船四个大关的主体、选关转盘与暂停菜单、谱面编辑器扩展与简版打点编辑器、判定规则统一、性能优化、itch 发布</td><td class="num">38</td></tr>
+    <tr><td>Sonnie</td><td>建仓库和框架（Conductor 时钟、判定、段落基类）、谱面编辑器、拍地球和披萨关的主要版本</td><td class="num">38</td></tr>
+    <tr><td>EiZi233</td><td>音乐系统 Music Director（分层循环、段落、喵叫鼓），把我的四关接上叠轨音乐，开场、天空插曲和结尾演出</td><td class="num">172</td></tr>
+    <tr><td>Even</td><td>菜单字体、果冻风 HUD、CREDIT、Y2K 粉色洗衣机关</td><td class="num">11</td></tr>
+    <tr><td>moumou94</td><td>箭头、地球相关内容</td><td class="num">7</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="note">提交数统计所有分支，含合并提交。</p>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <h2>工作方式：一个协调者，十几条线程同时跑，手伸进我自己的电脑</h2>
+  <p class="lede">我在 Claude 项目里只跟「协调者」说话，它把每个需求拆成独立线程。需要碰 Godot、Blender、Unity 或 git 的线程，通过 Remote Control 在我电脑上开会话；不需要本机的活（Blender 脚本建模、合成音乐、克隆仓库）在云端容器里做。</p>
+  <div class="flow">
+   <div class="node k"><h3>我</h3><p>语音或文字下需求，丢草图、参考图、三视图；试玩后给反馈，拍板每一处「改别人代码」和每一次推送、上传。</p></div>
+   <div class="node"><h3>协调者 + 并行线程</h3><p>一件事一条线程，新需求不排队，另开线程。</p>
+    <div class="lanes">
+     <div class="lane"><i></i>迪斯科关 · 飞船关 · 电视墙关 · 飞碟吸猫</div>
+     <div class="lane"><i></i>建模：电视机、四角星、黑胶、食物子弹</div>
+     <div class="lane"><i></i>音乐编曲 · 响度检查</div>
+     <div class="lane"><i></i>谱面编辑器 · 判定规则</div>
+     <div class="lane"><i></i>性能审计 · 着色器预热 · 打包发布</div>
+    </div>
+    <p style="margin-top:10px">项目记忆记下规则和决定，新线程开工先读。</p></div>
+   <div class="out">
+    <div class="node"><h3>我的电脑（Remote Control）</h3><p>Godot 4.7.2 跑游戏、截图、静音测试；Blender 建房间道具；Unity 6 验证交接包；butler 传 itch；用我本机凭据 git push。</p></div>
+    <div class="node"><h3>云端容器</h3><p>Blender 5.3 Python 建模渲染、numpy 合成音乐、克隆公开仓库打 git bundle 送回本机。</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="timeline">
+ <div class="wrap">
+  <h2>时间线：五天从网页原型到三平台发布</h2>
+  <p class="lede">粉条是当天新开的 AI 线程数，青条是我名下提交数。时间为线程和提交记录里的日期。</p>
+  <div class="days" id="days"></div>
+ </div>
+</section>
+
+<section class="band" id="pipes">
+ <div class="wrap">
+  <h2>用 AI 搭起来的八条管线</h2>
+  <p class="lede">每条都写了输入、AI 做了什么、产出，以及我在里面的角色。</p>
+  <div class="pipes" id="pipelist"></div>
+ </div>
+</section>
+
+<section class="band alt" id="rules">
+ <div class="wrap">
+  <h2>约束 AI 的规则：在多人仓库里让 AI 不乱动别人的东西</h2>
+  <p class="lede">第一天我就把上个项目（Murder Crow）沿用的写代码规则整份放进项目说明，之后所有线程都按它来；遇到问题再补进项目记忆。</p>
+  <div class="rules" id="rulelist"></div>
+ </div>
+</section>
+
+
+
+<footer class="band"><div class="wrap">截图均为游戏内画面或 AI 渲染的效果图。<a href="https://gu0za.itch.io/maomao">itch.io 下载与试玩</a> · <a href="../index.html#work/maomao">返回作品集</a></div></footer>
+
+<script>
+{
+const days=[
+ ["11-13","周五","4",0,["和协调者定规范：只在我要时才出主意、说做才做、不碰别人的东西","网页最小原型：单空格 + osu 式缩圈；按我手绘的 6 格分镜连成一首 30 秒的歌，当晚做出 three.js 3D 版","建本机专用 _local 文件夹 + AGENTS.md，让 Codex 和 Claude 读同一份项目概述","搜集 127 个猫 meme 素材做成带授权筛选的图库"]],
+ ["11-14","周六","9",2,["建 develop_kisa 分支，读懂 Sonnie 的段落框架","沙盒里并行做：转碟主菜单、迪斯科猫砂盆关、飞船撞行星、飞碟吸猫、电视墙","AI 合成 Electro Swing 曲子 v1，又按迪斯科关拓展重编，最后定成「每出现一个元素加一轨」的分层循环","itch 页面由 AI 在 Chrome 里填好，butler 发布流程接通","我否掉 AI 的电视墙玩法提案（「太没有创新」），改成水果猫砸电视；晚上四关并进团队仓库"]],
+ ["11-15","周日","18",25,["高峰日：当天开出 18 条线程，约 10 次把 main 合进我的分支","云端 Blender 按三视图建粉色复古电视、四角星、黑胶、5 个食物子弹","关卡砍到三关（迪斯科 / 电视墙 / 飞船），加一路连玩、暂停选关、按阶段计分评级","谱面编辑器加通用长按和连击，接上叠轨音乐；我嫌复杂，让 AI 另写一个简版打点编辑器","测出混音削波、网页卡顿主因是首次编着色器；迪斯科关网页优化并当晚传 itch"]],
+ ["11-16","周一","5",7,["定低模规范并审计各关：减面、降贴图、MSAA 4x→2x","开场提示、制作名单、结算界面、R 重开；披萨→万花筒过场","EiZi 把 develop_kisa 合进 main；性能分支传 itch 三个频道"]],
+ ["11-17","周二","4",4,["判定规则统一成 JudgeRules 资源，长按放宽","关卡结构定为温馨开场 + 四大关（DISCO / SKY / TV WALL / SPACESHIP），选关读独立配置","主音量滑条、拍地球 HIT!!! 提示和喷火飞出地球结尾","发光转圈猫打包成 Unity HDRP 交接包，在 Unity 6 里验证"]],
+ ["11-18 → 11-21","收尾","3",0,["11-19 EiZi 推最后的修复，main 定在 85c937c","11-21 AI 在我电脑上导出 main 并传 itch 三个频道"]]
+];
+const mx=18;
+document.getElementById('days').innerHTML=days.map(([d,w,t,c,items])=>`<div class="day"><div class="d num">${d}<small>${w}</small></div><div><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></div><div class="bars"><div class="bar"><span>线程</span><div style="width:${t/mx*120}px"></div><em class="num">${t}</em></div><div class="bar c"><span>我的提交</span><div style="width:${Math.max(c,0.5)/mx*120}px"></div><em class="num">${c}</em></div></div></div>`).join('');
+
+const pipes=[
+ ["img/story.jpg","我的手绘迪斯科分镜草图","01 · 玩法原型","从草图到可玩，按小时迭代",["手绘分镜 / 一句话玩法","网页 HTML 原型","Godot 沙盒","团队仓库关卡"],"第一天只用浏览器：单文件 HTML，双击就能玩，BPM、谱面、判定窗口写在文件顶部。确认手感后再进 Godot 沙盒，每个关卡一个场景，最后按 Sonnie 的段落框架整理进团队仓库。AI 每版都用自动按键跑一遍再交，但手感一律留给我亲手试。","我给的：6 格分镜、「每个镜头都在转」的核心、判定放宽、飞船和电视墙的玩法改向。"],
+ ["img/tvwall.jpg","电视墙 Y2K 效果图","02 · 效果图 / 概念图","不用文生图，用引擎直接渲染",["参考图构图 + 风格包","Godot 代码搭场景","Y2K 后期配方","效果图 v1 → v2"],"效果图由 AI 在 Godot 里用代码搭方块、圆柱和我们的 3D 猫，再套一套固定的 Y2K 配方：光泽塑料、菲涅尔玻璃、压成 360 线方像素、16 位抖动和蓝金调色。配方写成 README，飞船、电视墙、命中特效都复用同一套，风格天然统一，场景还能直接当关卡底子。","我给的：参考图和 Y2K 素材包，挑版本、指出构图问题。"],
+ ["img/tvconcept.jpg","复古电视三视图和成品对照","03 · 3D 建模","三视图进，GLB + 换色脚本出",["概念三视图","云端 Blender Python","GLB + 预览图","Godot 脚本 + 交接 README"],"云端装 Blender 5.3 的 Python 模块，按三视图写脚本建低模：复古电视约 2700 三角面、四角星、黑胶、5 个共用像素图集的食物子弹。每件都附对照图、节点和材质说明、运行时换色或换屏幕的 Godot 脚本。迪斯科房间 14 件家具则在我电脑上的 Blender 里建。踩过的坑记进记忆：GLB 贴图要导 PNG，否则 Godot 4.7 会丢贴图。","我给的：三视图和设定、去掉描边、改星星光色等美术判断。"],
+ ["img/fever.jpg","迪斯科关 FEVER 段","04 · 音乐与音频","代码合成小样，再交给队友的音乐系统",["曲风关键词","numpy 合成 v1","按关卡重编 v2","分层循环 v3"],"AI 用纯 numpy 合成 Electro Swing 小样（120 BPM、G 小调、摇摆比例 0.62），附 MIDI 和交接包给做正式音乐的人；再按迪斯科关的段落重编，最后改成「每出现一个元素加一轨，打错就关掉那一轨」的分层循环，EiZi 的 Music Director 把四关都接了上去。后来 AI 还离线渲染混音量响度：第 1 关平均 -6 dBFS、11.6% 采样削波，给出主总线降音量加限幅器的方案。","我给的：曲风和音色方向，「加轨 / 掉轨」的玩法规则。"],
+ ["img/beat.jpg","简版打点编辑器","05 · 关卡 / 谱面编辑器","先扩展队友的，再为自己写一个简版",["Sonnie 的谱面编辑器","通用长按 + 连击","接上叠轨音乐","我的简版打点编辑器"],"先在 Sonnie 的编辑器里加通用长按和连击，再接上 EiZi 的叠轨音乐。接的时候发现编辑器按关卡文件的 120 BPM 播放，游戏实际跑 160 BPM，之前排的谱都对不上。我觉得那个编辑器太复杂，让 AI 另写一个只做一件事的打点编辑器：读这一关有几个阶段，选阶段的音乐，在音轨上点打击、挑颜色。后来判定窗口、长按宽限、连按规则统一放进一个 JudgeRules 资源。","我给的：编辑器要多简单，长按和连按的手感规则。"],
+ ["img/ball.jpg","迪斯科灯球减面前后对比","06 · 性能优化","先量，再定规范，再批量改",["网页版卡顿","实测每段帧时间","低模规范","减面 + 预热 + 降 MSAA"],"AI 先查清网页卡顿主因是首次编译着色器（电视墙进关约 6 秒），加了加载条下的着色器预热；迪斯科关把 14 盏聚光换成贴地光斑、灯球 33.6k→5k 面，星星灯卡顿 566→20ms、结尾 1824→46ms。之后定低模规范（主角 ≤1000 三角 / ≤512 贴图），批量审计各关：披萨段三角面 4–6 万降到 1.3–1.9 万，每关显存降 8–58MB。","我给的：「除了音乐都优化」「尽量保留效果」的取舍，看前后截图拍板。"],
+ ["img/menu.jpg","主菜单选关转盘","07 · 构建与发布","一句话导出三平台并上传",["Godot 导出预设","网页 / Windows / Mac","butler 上传 itch","静音试跑 + 关窗口"],"AI 在 Chrome 里帮我填好 itch 页面，把 butler 接进发布脚本；之后每次都用单独副本导出三平台、静音试跑、上传、再自己关掉游戏窗口和本地服务器。我电脑的代理挡住了 GitHub，AI 就在云端克隆仓库打成 git bundle 送回本机同步；推送走我本机凭据，每次都要我在线程里写明分支。","我给的：每次上传、推送的明确确认；「测试一律静音」这类规矩。"],
+ ["img/glow.jpg","发光转圈猫四种毛色","08 · 调研、文档与跨引擎交接","让成果能被人和其他 AI 接着用",["素材调研","文档化","Unity 交接包"],"开工前 AI 从 Wikimedia、7TV、Tenor 搜了 127 个猫 meme 素材，按授权清楚 / 不明分类。中途用 Claude Docs 写阶段规则梳理和性能报告，项目里留下素材清单、节拍特效清单。最后把发光转圈猫做成 Unity HDRP 交接包：C# 脚本、Shader Graph、Prefab、中文 README，在 Unity 6 空项目里编译并逐帧对照过。","我给的：要什么、给谁用，以及验收。"]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+document.getElementById('pipelist').innerHTML=pipes.map(([src,alt,k,t,steps,body,who])=>`<article class="pipe"><img src="${src}" alt="${esc(alt)}" loading="lazy"><div class="b"><h3><small>${k}</small>${t}</h3><div class="steps">${steps.map(s=>`<span>${s}</span>`).join('')}</div><p>${body}</p><div class="who">${who}</div></div></article>`).join('');
+
+const rules=[
+ ["先列清单再动手","每次改动前列表格：文件、新建 / 只加 / 改逻辑、原作者（取自 git log）、说明；我确认后才写。完成后再对照一次，多出来的要说明原因。"],
+ ["能只加就不改","新功能放自己的文件夹，和现有代码只通过事件、接口、只读属性连；改队友文件先说明影响。后期我把重点转到代码结构，才放开改别人文件，但仍先列清单。"],
+ ["一件事一条线程","新需求不排在忙着的线程后面，另开线程并行；慢的线程不再塞新活。电脑上同时只能跑一个 Remote Control 时，借用空闲的旧线程。"],
+ ["危险操作必须本人确认","合并、推送、上传 itch 都要我在线程里写明目标，比如「推 develop_kisa 到 origin」；合并冲突逐个跟我对，不默认用某一边。"],
+ ["项目记忆当交接本","Godot 版本路径、分支策略、计分规则、关卡结构、踩过的坑都写进记忆，新线程开工先读；关卡增删要同步选关配置这类规矩也记在里面。"],
+ ["验证要说实话","AI 交付时写清跑过什么、没跑过什么（比如「没在窗口里手动试过」）；测试一律静音，测完自己关掉窗口、浏览器页和本地服务器。"]
+];
+document.getElementById('rulelist').innerHTML=rules.map(([h,p])=>`<div class="rule"><h3>${h}</h3><p>${p}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
