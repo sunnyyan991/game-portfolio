@@ -212,6 +212,19 @@
     .project-index button { font: inherit; color: var(--muted); text-align: left; width: 100%; padding: .35rem .7rem; border: 0; border-left: 2px solid var(--line); background: transparent; cursor: pointer; }
     .project-index button:is(:hover,[aria-current]) { color: var(--text); border-left-color: var(--text); background: var(--surface); }
     .detail-list { padding-bottom: 3rem; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr)); gap: .5rem; margin-top: .35rem; }
+    .shots a { display: block; }
+    .shots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--surface); }
+    .shots.tall { grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); max-width: 26rem; }
+    .shots.tall img { aspect-ratio: 9 / 16; }
+    .entry.thumb { display: flow-root; }
+    .entry.thumb > .thumb-img { float: left; width: 7.5rem; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+    .entry.thumb > :not(.thumb-img) { margin-left: 8.7rem; }
+    .entry.thumb > :not(.thumb-img) + :not(.thumb-img) { margin-top: .55rem; }
+    .entry h4 { margin: .6rem 0 0; font-size: 1rem; }
+    .entry p.muted, .review .entry p { color: var(--muted); }
+    @media (max-width: 34rem) { .entry.thumb > .thumb-img { width: 4.5rem; } .entry.thumb > :not(.thumb-img) { margin-left: 5.5rem; } .entry.thumb > :is(.shots, ul, h4, h4 ~ p) { margin-left: 0; clear: both; } }
+
     .detail-list dl { margin-bottom: .75rem; }
     .metrics { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
     .metrics dd { font-size: 1.8rem; font-weight: 650; }
@@ -295,8 +308,7 @@
               <p id="category-desc-experience">本地化上线、游戏版本运营与跨团队协作。</p>
             </div>
             <figure class="category-visual">
-              <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1915510/e9bd4c56f88da596de468c52b648fcf878de3956/header.jpg" alt="" style="--image-background: #493a28" loading="lazy" decoding="async">
-              <figcaption>《降妖散记》</figcaption>
+              <img src="img/cat/work.jpg" alt="" style="--image-background: #222" loading="lazy" decoding="async">
             </figure>
           </a>
         </li>
@@ -307,8 +319,7 @@
               <p id="category-desc-projects">独立游戏开发、团队组织与 Steam、itch.io 发布作品。</p>
             </div>
             <figure class="category-visual">
-              <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4140580/c491b4fdb47c23feaca1ca814194554fc1d1b88d/header.jpg" alt="" style="--image-background: #522c53" loading="lazy" decoding="async">
-              <figcaption>Ann’s Parlor</figcaption>
+              <img src="img/cat/projects.jpg" alt="" style="--image-background: #222" loading="lazy" decoding="async">
             </figure>
           </a>
         </li>
@@ -319,8 +330,7 @@
               <p id="category-desc-ai">AI 工具使用与游戏原型实践。</p>
             </div>
             <figure class="category-visual">
-              <img src="https://img.itch.zone/aW1nLzI1NzYxMzQyLnBuZw==/original/Tsz2nL.png" alt="" style="--image-background: #27565a" loading="lazy" decoding="async">
-              <figcaption>Walking Fish</figcaption>
+              <img src="img/cat/ai.jpg" alt="" style="--image-background: #222" loading="lazy" decoding="async">
             </figure>
           </a>
         </li>
@@ -331,8 +341,7 @@
               <p id="category-desc-playing">Steam 库存、跨品类体验与竞技游戏阅历。</p>
             </div>
             <figure class="category-visual">
-              <img src="https://img.redbull.com/images/q_auto%2Cf_auto/redbullcom/2023/10/11/cfxb364d834bwjdzscvi/valorant-viper" alt="" style="--image-background: #394638" loading="lazy" decoding="async">
-              <figcaption>VALORANT · Riot Games</figcaption>
+              <img src="img/cat/playing.jpg" alt="" style="--image-background: #222" loading="lazy" decoding="async">
             </figure>
           </a>
         </li>
@@ -343,8 +352,7 @@
               <p id="category-desc-art">像素美术、UI/UX、动画与视听制作。</p>
             </div>
             <figure class="category-visual">
-              <img src="https://img.itch.zone/aW1nLzYxNzcwMDEuanBn/original/ediv2a.jpg" alt="" style="--image-background: #353550" loading="lazy" decoding="async">
-              <figcaption>Comet</figcaption>
+              <img src="img/cat/art.jpg" alt="" style="--image-background: #222" loading="lazy" decoding="async">
             </figure>
           </a>
         </li>
@@ -452,6 +460,7 @@
         <li><a data-filter="all" href="#projects">全部</a></li>
         <li><a data-filter="steam" href="#projects/steam">Steam 上架</a></li>
         <li><a data-filter="itch" href="#projects/itch">itch 上架</a></li>
+        <li><a data-filter="web" href="#projects/web">网页小游戏</a></li>
         <li><a data-filter="board" href="#projects/board">桌游</a></li>
       </ul>
     </nav>
@@ -511,7 +520,7 @@
           </div>
           <div class="project-copy">
             <p class="meta">Game Jam · 节奏游戏</p>
-            <p class="project-links"><a href="#work/maomao">作品介绍页</a><a href="https://gu0za.itch.io/maomao">itch.io 下载与试玩</a><a href="maomao/index.html">开发复盘</a></p>
+            <p class="project-links"><a href="#work/maomao">作品介绍页</a><a href="https://gu0za.itch.io/maomao">itch.io 下载与试玩</a></p>
           </div>
         </article>
         <article class="project" id="project-blue" data-tags="itch" aria-labelledby="title-blue">
@@ -680,6 +689,29 @@
           </div>
         </article>
         </section>
+        <section class="project-group" data-project-group="web" aria-labelledby="group-web">
+          <header class="project-group-heading">
+            <h2 id="group-web">网页小游戏</h2>
+          </header>
+        <article class="project" id="project-floatingboat" data-tags="web" aria-labelledby="title-floatingboat">
+          <div class="project-cover" style="--cover:#2a292c"><img src="img/games/fb-cover.jpg" alt="漂浮的船 Floating Boat 游戏画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">个人项目 · Godot · 手机网页 · 2026.12</p>
+            <h3 id="title-floatingboat">漂浮的船 Floating Boat</h3>
+            <p>手机竖屏 3D 休闲游戏。按住往后拖、松手把小船弹出去，在湖面上漂；靠近的鱼会排成一串跟着船，带去卖掉换金币，升级后去更远的湖。</p>
+            <p class="project-links"><a href="#work/floatingboat">作品介绍页</a><a href="https://sunnyyan991.github.io/mini-games/floating-boat/">手机网页试玩</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-mousekitchen" data-tags="web" aria-labelledby="title-mousekitchen">
+          <div class="project-cover" style="--cover:#2a292c"><img src="img/games/mk-cover.jpg" alt="老鼠厨房 Kitchen Defense 游戏画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">个人项目 · Godot · 手机网页 · 2026.12</p>
+            <h3 id="title-mousekitchen">老鼠厨房 Kitchen Defense</h3>
+            <p>手机竖屏 3D 塔防。食材从冰箱里排队逃跑，玩家控制戴厨师帽的小老鼠，用厨具塔把它们做成汤。共 8 关，每关一道菜。</p>
+            <p class="project-links"><a href="#work/mousekitchen">作品介绍页</a><a href="https://sunnyyan991.github.io/mini-games/mouse-kitchen/">手机网页试玩</a></p>
+          </div>
+        </article>
+        </section>
         <section class="project-group" data-project-group="board" aria-labelledby="group-board">
           <header class="project-group-heading">
             <h2 id="group-board">桌游</h2>
@@ -717,6 +749,8 @@
           <li data-project="delivery"><button type="button" aria-controls="project-delivery">Delivery Survival</button></li>
           <li data-project="computer"><button type="button" aria-controls="project-computer">我的电脑（绿化版）</button></li>
           <li data-project="seal"><button type="button" aria-controls="project-seal">Sliding Seal</button></li>
+          <li data-project="floatingboat"><button type="button" aria-controls="project-floatingboat">漂浮的船</button></li>
+          <li data-project="mousekitchen"><button type="button" aria-controls="project-mousekitchen">老鼠厨房</button></li>
           <li data-project="stellar"><button type="button" aria-controls="project-stellar">Stellar Aquarium</button></li>
         </ol>
       </aside>
@@ -811,6 +845,17 @@
         </a>
       </div>
     </div>
+    <div class="review">
+      <section class="section"><h2>开发复盘</h2><div class="entries">
+        <article class="entry"><h3>我的角色</h3><p>制作人兼主要开发，团队里代码提交量第一（221 / 566 次）。管理进度、定协作规则；负责工具开发、岛屿城市各区域的关卡设计、美术风格。AI 分工：Claude Code 写主要代码，Codex 和 Gemini 做美术管线；我负责玩法设计、拆模块、定规则和验收。</p><div class="shots"><a href="img/review/mc-island.jpg" target="_blank" rel="noopener"><img src="img/review/mc-island.jpg" alt="岛屿城市全景" loading="lazy" decoding="async"></a><a href="img/review/mc-rooftops.jpg" target="_blank" rel="noopener"><img src="img/review/mc-rooftops.jpg" alt="屋顶区域" loading="lazy" decoding="async"></a><a href="img/review/mc-stage.jpg" target="_blank" rel="noopener"><img src="img/review/mc-stage.jpg" alt="公园舞台" loading="lazy" decoding="async"></a><a href="img/review/mc-church.jpg" target="_blank" rel="noopener"><img src="img/review/mc-church.jpg" alt="教堂内部" loading="lazy" decoding="async"></a></div></article>
+        <article class="entry"><h3>多人加多个 AI 同时改代码</h3><p>为项目写了统一的 AI 协作规则（CLAUDE.md / AGENTS.md / GEMINI.md），三个 AI 用同一套：</p><ul><li>动手前列改动清单，标明新建、只加还是改逻辑，以及原作者。</li><li>优先“只加不改”；要改场景、预制体等共享资源时，给“改 / 不改”两个方案，按 5 点对比后由我选。</li><li>不直接提交 main；提交前确认分支，只带本任务的文件；没在 Unity 里跑过就明说。</li></ul></article>
+        <article class="entry"><h3>代码结构和代码审查</h3><p>沿用 MVC：逻辑在 Model / Controller，View 只管显示和输入，数值放 ScriptableObject。做成“Unity MVC 系统模板”Skill，新系统照模板建。另做了项目专用的 AI 代码审查 Skill，按帧率无关、每帧内存分配、事件解绑、配置唯一来源等清单审每个分支。</p></article>
+        <article class="entry"><h3>内容多，保证场景一致</h3><p>编辑器工具统一放在 Tools 菜单下。比如影院区域：改动必须进预制体，再由导入工具自动摆进各个场景，不在单个场景里手改。</p></article>
+        <article class="entry"><h3>性能优化</h3><p>先做测试工具：无窗口打包、静音跑 6 个固定机位、各取 600 帧，输出帧时间、内存和截图，每项改动都用同一套数字和截图对比，保证画面和玩法不变。</p><ul><li>界面原来用第二个 HDRP 镜头渲染，改成直接叠在画面上：114 → 141 帧。</li><li>改用 DX11：141 → 150 帧。</li><li>触发区只跟踪乌鸦，不再跟踪每根 NPC 骨骼：物理配对 3,200 → 170。</li></ul></article>
+        <article class="entry"><h3>结果</h3><ul><li>正式包 821 MB → 450 MB，贴图显存 1.8 GB → 0.94 GB，总内存 3.2 GB → 1.7 GB。</li><li>平均帧率 114 → 约 155（+36%），每帧内存垃圾 6.2 KB → 1.7 KB。</li></ul></article>
+        <article class="entry"><h3>没达成的和下一步</h3><ul><li>帧率翻倍（228）没达成：阴影、云、水、雾、后处理全关也只有约 200 帧，瓶颈是 HDRP 本身的开销。下一步在独立分支试 URP。</li><li>低配机器还没实测。</li></ul></article>
+      </div></section>
+    </div>
   </main>
 
   <main class="wrap work-view" id="view-work-maomao" data-view="work/maomao" hidden>
@@ -819,7 +864,7 @@
       <h1 tabindex="-1">MAOMAO</h1>
       <p class="meta">Game Jam · 节奏游戏</p>
       <p>围绕「Full Circle」主题制作的猫咪迪斯科节奏游戏。玩家跟着节拍按下空格。</p>
-      <p class="project-links"><a href="https://gu0za.itch.io/maomao">itch.io 下载与试玩</a><a href="maomao/index.html">开发复盘</a></p>
+      <p class="project-links"><a href="https://gu0za.itch.io/maomao">itch.io 下载与试玩</a></p>
     </div>
     <div class="project-cover" style="--cover:#2a292c"><img src="https://img.itch.zone/aW1nLzMyMzA5NzYzLnBuZw%3D%3D/original/2WoKw2.png" alt="MAOMAO 项目画面" decoding="async" loading="lazy"></div>
     <div class="work-detail">
@@ -843,6 +888,70 @@
           <img src="https://img.itch.zone/aW1hZ2UvNTM2MTUwMC8zMjMwNjE4NS5wbmc=/original/vvw7Q6.png" alt="MAOMAO · 游戏画面 4" loading="lazy" decoding="async">
         </a>
       </div>
+    </div>
+    <div class="review">
+      <section class="section"><h2>开发复盘</h2><div class="entries">
+        <article class="entry"><h3>我的角色</h3><p>玩法与美术方向：定玩法概念、画分镜、定美术风格（Y2K、低模规范），负责所有关卡的手感验收。独立做出迪斯科、天空、电视墙、飞船四个大关；做了选关转盘和暂停菜单；扩展谱面编辑器，统一判定规则；负责网页版性能和一键发布 itch。</p><div class="shots"><a href="img/review/mm-story.jpg" target="_blank" rel="noopener"><img src="img/review/mm-story.jpg" alt="手绘分镜" loading="lazy" decoding="async"></a><a href="img/review/mm-fever.jpg" target="_blank" rel="noopener"><img src="img/review/mm-fever.jpg" alt="迪斯科关" loading="lazy" decoding="async"></a><a href="img/review/mm-tvwall.jpg" target="_blank" rel="noopener"><img src="img/review/mm-tvwall.jpg" alt="电视墙效果图" loading="lazy" decoding="async"></a><a href="img/review/mm-kaleido.jpg" target="_blank" rel="noopener"><img src="img/review/mm-kaleido.jpg" alt="飞船关" loading="lazy" decoding="async"></a><a href="img/review/mm-menu.jpg" target="_blank" rel="noopener"><img src="img/review/mm-menu.jpg" alt="选关转盘" loading="lazy" decoding="async"></a></div></article>
+        <article class="entry"><h3>一周时间，让 AI 同时推进很多事</h3><p>我只和一个“协调者”对话，它把每个需求拆成独立线程并行做。一周开出 42 条任务线程，高峰日一天 18 条。需要用本机 Godot、Blender、git 的线程，通过 Remote Control 直接在我的电脑上操作。</p></article>
+        <article class="entry"><h3>多人仓库里，不让 AI 改乱队友的代码</h3><p>第一天就定好规则：改动前先列“文件 / 新建或修改 / 原作者”清单；能只加就不改；改队友代码、合并、推送都要我确认。规则和决定写进项目记忆，新线程先读再开工。</p></article>
+        <article class="entry"><h3>美术管线：从概念图到能用的模型</h3><p>用 Blender 脚本按三视图生成低模（GLB + 换色脚本 + 交接说明）。效果图在 Godot 里用代码搭场景渲染，再套同一套 Y2K 后期配方，风格统一，场景也能直接当关卡底子。</p><div class="shots"><a href="img/review/mm-tvconcept.jpg" target="_blank" rel="noopener"><img src="img/review/mm-tvconcept.jpg" alt="电视机三视图和成品" loading="lazy" decoding="async"></a><a href="img/review/mm-glow.jpg" target="_blank" rel="noopener"><img src="img/review/mm-glow.jpg" alt="发光猫" loading="lazy" decoding="async"></a><a href="img/review/mm-ball.jpg" target="_blank" rel="noopener"><img src="img/review/mm-ball.jpg" alt="灯球减面前后" loading="lazy" decoding="async"></a></div></article>
+        <article class="entry"><h3>谱面工具和判定</h3><p>给谱面编辑器加了长按和连击，接上分层音乐。接入时发现编辑器按 120 BPM 播放，游戏实际是 160 BPM，排好的谱对不上。又做了一个只管打点的简版编辑器，并把判定窗口和长按规则放进一个可调配置。</p><div class="shots"><a href="img/review/mm-beat.jpg" target="_blank" rel="noopener"><img src="img/review/mm-beat.jpg" alt="简版打点编辑器" loading="lazy" decoding="async"></a><a href="img/review/mm-mash.jpg" target="_blank" rel="noopener"><img src="img/review/mm-mash.jpg" alt="连按段" loading="lazy" decoding="async"></a></div></article>
+        <article class="entry"><h3>网页版卡顿</h3><p>先实测，找到主因是首次编译着色器，加了加载时预热。迪斯科关两处卡顿从 566 / 1824 ms 降到 20 / 46 ms。再定低模规范并批量审计：披萨段三角面从 4–6 万降到 1.3–1.9 万，每关显存降 8–58 MB。</p></article>
+        <article class="entry"><h3>结果</h3><ul><li>一周内按时发布网页、Windows、macOS 三个版本。</li><li>我名下 38 次提交、约 2.7 万行改动；代码大多由 AI 按我的指令写，我负责方案、取舍和验收。</li><li>团队用 AI 写了 30 多个自动化测试和截图预览脚本，每次改动后自动检查每关。</li></ul></article>
+        <article class="entry"><h3>做得好的 / 下次改进</h3><ul><li>先用网页原型验证手感，再进引擎，几小时迭代一版。</li><li>一开始就定 AI 改动规则，多人加多个 AI 同时开发没有互相覆盖。</li><li>下次：BPM 这类关键参数第一天就只放一处；网页版更早打包测试；工具先做最简单能用的版本。</li></ul></article>
+      </div></section>
+    </div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-floatingboat" data-view="work/floatingboat" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/web">返回网页小游戏</a>
+      <h1 tabindex="-1">漂浮的船 Floating Boat</h1>
+      <p class="meta">个人项目 · Godot 4 · 手机竖屏网页 · 2026.12</p>
+      <p>手机竖屏 3D 休闲游戏。按住往后拖、松手把小船弹出去，在湖面上漂；靠近的鱼会排成一串跟着船，带去卖掉换金币，升级后去更远的湖。</p>
+      <p class="project-links"><a href="https://sunnyyan991.github.io/mini-games/floating-boat/">手机网页试玩</a></p>
+    </div>
+    <div class="work-detail">
+      <div class="work-description">
+        <h2>作品详情</h2>
+        <p>只有一个操作：拖拽弹射。没有输，只有温和的小威胁（大红鱼会把船顶开、鱼群散开，但还能收回来）。</p>
+        <p>三片湖（晨湖、樱花湖、雪湖），各有地形、鱼和卖价；商店岛上每只小动物只卖一种东西；8 处奇观靠漂过去、停一停、撞上去触发；图鉴集齐后出现西瓜鱼和结局。</p>
+        <p>不做强引导：不写目标文字、不画箭头，用传闻、水波、光来提示。声音全部代码合成。</p>
+      </div>
+      <div class="shots tall"><a href="img/games/fb-title.jpg" target="_blank" rel="noopener"><img src="img/games/fb-title.jpg" alt="标题画面" loading="lazy" decoding="async"></a><a href="img/games/fb-fish.jpg" target="_blank" rel="noopener"><img src="img/games/fb-fish.jpg" alt="发现新鱼" loading="lazy" decoding="async"></a><a href="img/games/fb-play.jpg" target="_blank" rel="noopener"><img src="img/games/fb-play.jpg" alt="漂流" loading="lazy" decoding="async"></a></div>
+    </div>
+    <div class="review">
+      <section class="section"><h2>开发复盘</h2><div class="entries">
+        <article class="entry"><h3>怎么做的</h3><p>用我自己的“对话做小游戏”Skill 开发：Godot 模板自带流程、读表、手感和音效接口，鱼、船、商店、升级、水域都是数据表，改表不用改代码。模型用 Blender 脚本生成，统一按“清新 low poly”画风 Skill 做。</p></article>
+        <article class="entry"><h3>设计上的取舍</h3><p>先写下设计支柱（cozy 增量、只有漂流一个操作、只有温和威胁、不做强引导、画面一体），每加一个功能前先对一遍，不符合的就不做。</p></article>
+        <article class="entry"><h3>还没完成的</h3><ul><li>价格和升级节奏还没按实际游玩校准（目标一两个小时通关）。</li><li>正在收集手机网页版的试玩反馈。</li></ul></article>
+      </div></section>
+    </div>
+  </main>
+
+  <main class="wrap work-view" id="view-work-mousekitchen" data-view="work/mousekitchen" hidden>
+    <div class="page-top">
+      <a class="back-link" href="#projects/web">返回网页小游戏</a>
+      <h1 tabindex="-1">老鼠厨房 Kitchen Defense</h1>
+      <p class="meta">个人项目 · Godot 4 · 手机竖屏网页 · 2026.12</p>
+      <p>手机竖屏 3D 塔防。食材从冰箱里排队逃跑，玩家控制戴厨师帽的小老鼠，用厨具塔把它们做成汤。共 8 关，每关一道菜。</p>
+      <p class="project-links"><a href="https://sunnyyan991.github.io/mini-games/mouse-kitchen/">手机网页试玩</a></p>
+    </div>
+    <div class="work-detail">
+      <div class="work-description">
+        <h2>作品详情</h2>
+        <p>建塔方式参考 Thronefall：站上操作台，金币一枚枚飞过去，付够就建成；再付是升级。下一波要玩家自己走去敲服务铃才开始。</p>
+        <p>8 关，每关一道菜，主题是“女巫的汤”：前几关是普通蔬菜，后面越来越怪（毒蘑菇、蜗牛、青蛙……）。每关解锁一种新厨具，对应一种新食材。</p>
+        <p>所有厨具共用五个数值（效力、攻速、射程、范围、持续），四种操作台各给一种加成。有中文版和英文版。</p>
+      </div>
+      <div class="shots tall"><a href="img/games/mk-title.jpg" target="_blank" rel="noopener"><img src="img/games/mk-title.jpg" alt="标题画面" loading="lazy" decoding="async"></a><a href="img/games/mk-prep.jpg" target="_blank" rel="noopener"><img src="img/games/mk-prep.jpg" alt="备菜界面" loading="lazy" decoding="async"></a><a href="img/games/mk-play.jpg" target="_blank" rel="noopener"><img src="img/games/mk-play.jpg" alt="第 1 关" loading="lazy" decoding="async"></a></div>
+    </div>
+    <div class="review">
+      <section class="section"><h2>开发复盘</h2><div class="entries">
+        <article class="entry"><h3>怎么做的</h3><p>建在“对话做小游戏”Skill 之上，再沉淀成一个塔防 Skill：建塔、轮盘选塔、操作台种类、通用数值和加成、按战力预算排波次、测试机器人，都是现成结构。食材的特点（带壳、分裂、跳跃、留黏液、尖叫）都是表里的一列，不用写代码。</p></article>
+        <article class="entry"><h3>关卡和难度</h3><ul><li>教学一一对应：每关一种新厨具对一种新食材，备菜界面能看到。</li><li>难度按“战力预算”排：8 关从 150 到 1400，每波多约 25%。</li><li>地图由简到繁：操作台第 1 关 3 块，每关多 1 块；自检脚本检查操作台不压路、彼此不挤、离路不太远。</li></ul></article>
+        <article class="entry"><h3>还没完成的</h3><ul><li>数值还是初值，等试玩反馈再平衡。</li><li>部分厨房摆设还是代码拼的方块，之后换成模型。</li></ul></article>
+      </div></section>
     </div>
   </main>
 
@@ -1066,16 +1175,18 @@
 
   <main class="wrap detail-list" id="view-ai" data-view="ai" hidden>
     <div class="page-top"><a class="back-link" href="#home">返回首页</a><h1 tabindex="-1">AI 经历</h1></div>
-    <section class="section"><h2>AI 订阅记录</h2><div class="entries">
+    <section class="section"><h2>AI 项目</h2><div class="entries">
+      <article class="entry thumb"><img class="thumb-img" src="img/review/mc-rooftops.jpg" alt="Murder Crow 画面" loading="lazy" decoding="async"><h3>Murder Crow</h3><p class="meta">Unity 6 HDRP · 约 8 人团队 · 2026.09–12</p><p>我担任制作人兼主要开发，在团队中代码提交量第一（221/566 次）。Claude Code 负责主要代码实现，Codex 和 Gemini 负责美术管线；我负责玩法设计、拆模块、定规则和验收。多人加多个 AI 同时改代码容易互相覆盖，所以我为项目写了统一的 AI 协作规则（CLAUDE.md / AGENTS.md / GEMINI.md）：动手前先列改动清单，优先“只加不改”，重构前先写验收基准；并做了项目专用的 AI 代码审查 Skill 和 Unity MVC 系统模板 Skill。</p><p><a href="#work/murdercrow">查看项目与开发复盘</a></p></article>
+      <article class="entry thumb"><img class="thumb-img" src="img/review/mm-fever.jpg" alt="MAOMAO 画面" loading="lazy" decoding="async"><h3>MAOMAO</h3><p class="meta">Godot · 5 人 Game Jam · 2026.11</p><p>一周内完成并上线的猫咪节奏游戏。我负责整体内容设计，基于设计搭建了团队的 AI 协作开发方式：先把关卡结构和节奏框架搭好，再配上节拍编辑器和谱面工具，队友各自用 AI 往框架里填内容，互不干扰。团队用 AI 写了 30 多个自动化测试和截图预览脚本，每次改动后自动检查每关的效果和流程。</p><p><a href="#work/maomao">查看项目与开发复盘</a></p></article>
+      <article class="entry thumb"><img class="thumb-img" src="img/review/skill-neon.jpg" alt="方法库里的 low poly 参考图" loading="lazy" decoding="async"><h3>个人 AI 开发方法库</h3><p>把各项目中反复用到的做法提炼成方法库：开发原则、跨引擎方法（改动约束、验收、低面数美术预算），以及 18 个可复用 Skill，如模块化玩法方案、配置表设计、性能优化、重构前验收、Godot 对话做小游戏等。用“收件箱→整理”机制，让每个项目的经验持续沉淀，新项目可以直接复用。</p><h4>要解决的问题</h4><p>每个新项目、新对话，AI 都不知道我的习惯，同样的规则要讲很多遍；踩过的坑下个项目又会再踩。</p><h4>结构</h4><ul><li>原则：一页长期原则，比如先出方案再执行、按功能拆模块、可调的设计不写死、配置表是设计师的编辑层。</li><li>跨引擎方法：改动约束、检查方法、低面数美术预算、设计审查，每条注明来自哪个项目。</li><li>18 个 Skill：通用 11 个（配置表、性能优化、重构前验收、low poly 道具、色卡、概念图、海报、美术拆解等），Godot 小游戏 3 个，Murder Crow 4 个（协作规则、MVC 模板、代码审查、UI 风格）。</li><li>收件箱：任何项目的对话只管把新经验倒进收件箱，再统一整理成 Skill、方法或原则。</li></ul><div class="shots"><a href="img/review/skill-neon.jpg" target="_blank" rel="noopener"><img src="img/review/skill-neon.jpg" alt="霓虹灯用面片发光" loading="lazy" decoding="async"></a><a href="img/review/skill-banana.jpg" target="_blank" rel="noopener"><img src="img/review/skill-banana.jpg" alt="手持道具面数参考" loading="lazy" decoding="async"></a><a href="img/review/skill-wall.jpg" target="_blank" rel="noopener"><img src="img/review/skill-wall.jpg" alt="模块化墙体参考" loading="lazy" decoding="async"></a></div><h4>重点：对话做小游戏</h4><p>一句想法 → 很快能玩 → 按反馈一轮轮改，尽量省 token。Godot 模板自带流程、读表、手感、音效接口；每轮只读一页的 GAME.md 和要改的文件；一键自检让机器人玩完一局。下面两个小游戏就是用它做的。</p><h4>做得好的 / 下次改进</h4><ul><li>只从真实项目里提炼，规则都来自实际出过的问题，比如测试脚本读写了正在玩的存档、摆拍截图被当成真实画面。</li><li>每个 Skill 写清什么时候用、什么时候不用，避免互相抢着触发。</li><li>下次：给每个 Skill 加固定测试用例；把“想法到上架”拆成可替换的阶段。</li></ul></article><article class="entry thumb"><img class="thumb-img" src="img/games/fb-fish.jpg" alt="漂浮的船 画面" loading="lazy" decoding="async"><h3>漂浮的船 Floating Boat</h3><p class="meta">Godot · 个人项目 · 2026.12</p><p>用“对话做小游戏”Skill 做的手机竖屏 cozy 游戏：拖拽弹射小船、收集鱼群、卖鱼升级。三片湖、8 处奇观、图鉴和结局，数值全在表里。</p><p><a href="#work/floatingboat">查看项目与开发复盘</a> · <a href="https://sunnyyan991.github.io/mini-games/floating-boat/">手机网页试玩</a></p></article>
+      <article class="entry thumb"><img class="thumb-img" src="img/games/mk-play.jpg" alt="老鼠厨房 画面" loading="lazy" decoding="async"><h3>老鼠厨房 Kitchen Defense</h3><p class="meta">Godot · 个人项目 · 2026.12</p><p>在小游戏 Skill 上再沉淀出一个塔防 Skill：8 关、7 种厨具、通用五数值和加成、按战力预算排波次，食材特点都是表里的一列。中英文两个网页版。</p><p><a href="#work/mousekitchen">查看项目与开发复盘</a> · <a href="https://sunnyyan991.github.io/mini-games/mouse-kitchen/">手机网页试玩</a></p></article>
+      <article class="entry thumb"><img class="thumb-img" src="https://img.itch.zone/aW1nLzI1NzYxMzQyLnBuZw==/original/Tsz2nL.png" alt="Walking Fish 画面" loading="lazy" decoding="async"><h3>Walking Fish</h3><p>在 Aalto Winter School 制作的游戏原型。项目发布页注明使用 AI 辅助代码。</p><p><a href="https://gu0za.itch.io/walking-fish">查看项目</a></p></article></div></section>    <section class="section"><h2>AI 订阅记录</h2><div class="entries">
       <article class="entry"><h3>Claude（Claude Code）</h3><p class="meta">2026 年起 · 已订阅半年（Max $100/月方案）</p><p>以 Claude Code 作为主力开发环境，用对话驱动的方式完成从原型到上线的开发，已完整落地 2 个游戏项目、10 余个 Demo。在实践中沉淀了一套个人 AI 开发工作流，并把常用流程（如代码审查、项目规范）封装成可复用的 Skill，让新项目可以快速启动。</p></article>
       <article class="entry"><h3>Codex</h3><p class="meta">2025 年起 · 已连续订阅一年</p><p>早期主要用于代码相关任务；现在主要用于美术资源产出，与 Gemini 配合组成美术生产管线。</p></article>
       <article class="entry"><h3>Gemini</h3><p class="meta">已连续订阅两年</p><p>利用多模态能力理解图片、视频等参考素材，并生成 AI 绘图提示词。文案能力突出，用于游戏文案撰写和剧情设计。</p></article>
       <article class="entry"><h3>ChatGPT</h3><p class="meta">2022 年底发布后一直使用</p><p>最早使用的 AI 工具。在游戏开发中负责美术工作流与模型产出，也是日常学习和工作中最常用的通用助手。</p></article>
       <p>目前 AI 工具订阅总投入约每月 200 美元，长期付费使用多家模型，并根据各自的长处分工协作。</p>
-    </div></section>    <section class="section"><h2>AI 项目</h2><div class="entries">
-      <article class="entry"><h3>Murder Crow</h3><p class="meta">Unity 6 HDRP · 约 8 人团队 · 2026.09–12</p><p>我担任制作人兼主要开发，在团队中代码提交量第一（221/566 次）。Claude Code 负责主要代码实现，Codex 和 Gemini 负责美术管线；我负责玩法设计、拆模块、定规则和验收。多人加多个 AI 同时改代码容易互相覆盖，所以我为项目写了统一的 AI 协作规则（CLAUDE.md / AGENTS.md / GEMINI.md）：动手前先列改动清单，优先“只加不改”，重构前先写验收基准；并做了项目专用的 AI 代码审查 Skill 和 Unity MVC 系统模板 Skill。</p><p><a href="#work/murdercrow">查看项目</a></p></article>
-      <article class="entry"><h3>MAOMAO</h3><p class="meta">Godot · 5 人 Game Jam · 2026.11</p><p>一周内完成并上线的猫咪节奏游戏。我负责整体内容设计，基于设计搭建了团队的 AI 协作开发方式：先把关卡结构和节奏框架搭好，再配上节拍编辑器和谱面工具，队友各自用 AI 往框架里填内容，互不干扰。团队用 AI 写了 30 多个自动化测试和截图预览脚本，每次改动后自动检查每关的效果和流程。</p><p><a href="#work/maomao">查看项目</a></p></article>
-      <article class="entry"><h3>个人 AI 开发方法库</h3><p>把各项目中反复用到的做法提炼成方法库：开发原则、跨引擎方法（改动约束、验收、低面数美术预算），以及 11 个可复用 Skill，如模块化玩法方案、配置表设计、性能优化、重构前验收、Godot 对话做小游戏等。用“收件箱→整理”机制，让每个项目的经验持续沉淀，新项目可以直接复用。</p></article><article class="entry"><h3>Walking Fish</h3><p>在 Aalto Winter School 制作的游戏原型。项目发布页注明使用 AI 辅助代码。</p><p><a href="https://gu0za.itch.io/walking-fish">查看项目</a></p></article></div></section>
+    </div></section>
   </main>
 
   <main class="wrap detail-list" id="view-art" data-view="art" hidden>
