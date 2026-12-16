@@ -863,10 +863,11 @@
         <article class="entry"><h3>我的角色</h3><p>制作人兼主要开发，团队里代码提交量第一（221 / 566 次）。管理进度、定协作规则；负责工具开发、岛屿城市各区域的关卡设计、美术风格。AI 分工：Claude Code 写主要代码，Codex 和 Gemini 做美术管线；我负责玩法设计、拆模块、定规则和验收。</p><div class="shots"><a href="img/review/mc-island.jpg" target="_blank" rel="noopener"><img src="img/review/mc-island.jpg" alt="岛屿城市全景" loading="lazy" decoding="async"></a><a href="img/review/mc-rooftops.jpg" target="_blank" rel="noopener"><img src="img/review/mc-rooftops.jpg" alt="屋顶区域" loading="lazy" decoding="async"></a><a href="img/review/mc-stage.jpg" target="_blank" rel="noopener"><img src="img/review/mc-stage.jpg" alt="公园舞台" loading="lazy" decoding="async"></a><a href="img/review/mc-church.jpg" target="_blank" rel="noopener"><img src="img/review/mc-church.jpg" alt="教堂内部" loading="lazy" decoding="async"></a></div></article>
         <article class="entry"><h3>多人加多个 AI 同时改代码</h3><p>为项目写了统一的 AI 协作规则（CLAUDE.md / AGENTS.md / GEMINI.md），三个 AI 用同一套：</p><ul><li>动手前列改动清单，标明新建、只加还是改逻辑，以及原作者。</li><li>优先“只加不改”；要改场景、预制体等共享资源时，给“改 / 不改”两个方案，按 5 点对比后由我选。</li><li>不直接提交 main；提交前确认分支，只带本任务的文件；没在 Unity 里跑过就明说。</li></ul></article>
         <article class="entry"><h3>代码结构和代码审查</h3><p>沿用 MVC：逻辑在 Model / Controller，View 只管显示和输入，数值放 ScriptableObject。做成“Unity MVC 系统模板”Skill，新系统照模板建。另做了项目专用的 AI 代码审查 Skill，按帧率无关、每帧内存分配、事件解绑、配置唯一来源等清单审每个分支。</p></article>
-        <article class="entry"><h3>内容多，保证场景一致</h3><p>编辑器工具统一放在 Tools 菜单下。比如影院区域：改动必须进预制体，再由导入工具自动摆进各个场景，不在单个场景里手改。</p></article>
+        <article class="entry"><h3>做的工具</h3><ul><li><b>VCrow 关卡编辑器</b>：Unity 编辑器里的模块化搭建工具，拖一下拉出一排墙，点一下开窗，刷地毯、挂吊灯；不能放的位置会变红并说明原因。27 个脚本、约 4,600 行，不引用任何游戏代码，删掉工具场景照常打开。需求、规则和验收由我定，代码由 AI 实现。</li><li><b>拆套件流程</b>：用 Blender 脚本把队友生成的整栋建筑（学院、赌场、教堂）拆成构件，再按原布局复原、逐个多边形对比。学院 15 种构件、475 个实例，和原模型一致。</li><li><b>影院导入工具</b>：影院的改动都进预制体，由导入工具自动摆进各个场景，所有场景保持同步。</li><li><b>性能测试工具和一键打包菜单</b>：固定机位自动跑帧时间、内存和截图；IL2CPP 一键打包。</li></ul><div class="shots"><a href="img/review/vcrow-college.jpg" target="_blank" rel="noopener"><img src="img/review/vcrow-college.jpg" alt="学院：原模型和套件复原对比" loading="lazy" decoding="async"></a><a href="img/review/vcrow-church.jpg" target="_blank" rel="noopener"><img src="img/review/vcrow-church.jpg" alt="教堂：原模型和套件复原对比" loading="lazy" decoding="async"></a></div></article>
+        <article class="entry"><h3>沉淀成的 Skill</h3><ul><li>Unity 协作规则：改动清单、只加不改、共享资源五点比较、分支和提交规则，新 Unity 项目直接装上。</li><li>Unity MVC 系统模板：新系统照模板建 Model / View / Controller / Config。</li><li>Murder Crow 代码审查、Murder Crow UI 风格（全英文、白灰红三色、CRT 效果）。</li><li>通用：性能优化流程、重构前写验收基准、low poly 道具建模、宣传海报、色卡。</li></ul></article>
         <article class="entry"><h3>性能优化</h3><p>先做测试工具：无窗口打包、静音跑 6 个固定机位、各取 600 帧，输出帧时间、内存和截图，每项改动都用同一套数字和截图对比，保证画面和玩法不变。</p><ul><li>界面原来用第二个 HDRP 镜头渲染，改成直接叠在画面上：114 → 141 帧。</li><li>改用 DX11：141 → 150 帧。</li><li>触发区只跟踪乌鸦，不再跟踪每根 NPC 骨骼：物理配对 3,200 → 170。</li></ul></article>
         <article class="entry"><h3>结果</h3><ul><li>正式包 821 MB → 450 MB，贴图显存 1.8 GB → 0.94 GB，总内存 3.2 GB → 1.7 GB。</li><li>平均帧率 114 → 约 155（+36%），每帧内存垃圾 6.2 KB → 1.7 KB。</li></ul></article>
-        <article class="entry"><h3>没达成的和下一步</h3><ul><li>帧率翻倍（228）没达成：阴影、云、水、雾、后处理全关也只有约 200 帧，瓶颈是 HDRP 本身的开销。下一步在独立分支试 URP。</li><li>低配机器还没实测。</li></ul></article>
+        
       </div></section>
     </div>
   </main>
@@ -911,7 +912,8 @@
         <article class="entry"><h3>谱面工具和判定</h3><p>给谱面编辑器加了长按和连击，接上分层音乐。接入时发现编辑器按 120 BPM 播放，游戏实际是 160 BPM，排好的谱对不上。又做了一个只管打点的简版编辑器，并把判定窗口和长按规则放进一个可调配置。</p><div class="shots"><a href="img/review/mm-beat.jpg" target="_blank" rel="noopener"><img src="img/review/mm-beat.jpg" alt="简版打点编辑器" loading="lazy" decoding="async"></a><a href="img/review/mm-mash.jpg" target="_blank" rel="noopener"><img src="img/review/mm-mash.jpg" alt="连按段" loading="lazy" decoding="async"></a></div></article>
         <article class="entry"><h3>网页版卡顿</h3><p>先实测，找到主因是首次编译着色器，加了加载时预热。迪斯科关两处卡顿从 566 / 1824 ms 降到 20 / 46 ms。再定低模规范并批量审计：披萨段三角面从 4–6 万降到 1.3–1.9 万，每关显存降 8–58 MB。</p></article>
         <article class="entry"><h3>结果</h3><ul><li>一周内按时发布网页、Windows、macOS 三个版本。</li><li>我名下 38 次提交、约 2.7 万行改动；代码大多由 AI 按我的指令写，我负责方案、取舍和验收。</li><li>团队用 AI 写了 30 多个自动化测试和截图预览脚本，每次改动后自动检查每关。</li></ul></article>
-        <article class="entry"><h3>做得好的 / 下次改进</h3><ul><li>先用网页原型验证手感，再进引擎，几小时迭代一版。</li><li>一开始就定 AI 改动规则，多人加多个 AI 同时开发没有互相覆盖。</li><li>下次：BPM 这类关键参数第一天就只放一处；网页版更早打包测试；工具先做最简单能用的版本。</li></ul></article>
+        <article class="entry"><h3>做的工具</h3><ul><li>简版打点编辑器：选阶段的音乐，在音轨上点打击、挑颜色，比原编辑器简单很多。</li><li>扩展团队的谱面编辑器：通用长按、连击、接上分层音乐。</li><li>一键发布脚本：导出网页 / Windows / Mac 三个版本、静音试跑、用 butler 上传 itch。</li><li>Y2K 效果图配方：一套固定的后期参数，所有关卡和效果图共用。</li></ul></article>
+        <article class="entry"><h3>沉淀成的方法</h3><p>这次的 AI 协作规则（改动清单、只加不改、改别人代码先确认、写完对照清单）整理进方法库的“改动约束”，之后的 Murder Crow 和小游戏都在用。</p></article>
       </div></section>
     </div>
   </main>
@@ -937,7 +939,8 @@
       <section class="section"><h2>开发复盘</h2><div class="entries">
         <article class="entry"><h3>怎么做的</h3><p>用我自己的“对话做小游戏”Skill 开发：Godot 模板自带流程、读表、手感和音效接口，鱼、船、商店、升级、水域都是数据表，改表不用改代码。模型用 Blender 脚本生成，统一按“清新 low poly”画风 Skill 做。</p></article>
         <article class="entry"><h3>设计上的取舍</h3><p>先写下设计支柱（cozy 增量、只有漂流一个操作、只有温和威胁、不做强引导、画面一体），每加一个功能前先对一遍，不符合的就不做。</p></article>
-        <article class="entry"><h3>还没完成的</h3><ul><li>价格和升级节奏还没按实际游玩校准（目标一两个小时通关）。</li><li>正在收集手机网页版的试玩反馈。</li></ul></article>
+        <article class="entry"><h3>沉淀成的 Skill</h3><ul><li><b>清新 low poly 美术风格</b>：Blender 后台脚本生成极简块面模型，Godot 里配零高光材质、非黑软影和几何水岸 Shader，画面统一、干净柔亮。规定画面里看得见的东西（包括玩法标记、UI、飘字）都按这套风格做，色板按色卡记录。</li><li><b>对话做小游戏</b>：这个项目里遇到的问题都补进了 Skill，比如随机摆放要自检间距、测试用独立存档、摆拍截图要标注。</li></ul></article>
+        <article class="entry"><h3>做的工具</h3><p>一键自检脚本：机器人自动玩完一局，检查报错和随机摆放的间距；数据表按 F1 热重读，改数值不用重启。</p></article>
       </div></section>
     </div>
   </main>
@@ -961,9 +964,9 @@
     </div>
     <div class="review">
       <section class="section"><h2>开发复盘</h2><div class="entries">
-        <article class="entry"><h3>怎么做的</h3><p>建在“对话做小游戏”Skill 之上，再沉淀成一个塔防 Skill：建塔、轮盘选塔、操作台种类、通用数值和加成、按战力预算排波次、测试机器人，都是现成结构。食材的特点（带壳、分裂、跳跃、留黏液、尖叫）都是表里的一列，不用写代码。</p></article>
+        <article class="entry"><h3>怎么做的</h3><p>用“对话做小游戏”Skill 开发。关卡、波次、厨具、操作台、食材都是数据表；食材的特点（带壳、分裂、跳跃、留黏液、尖叫）都是表里的一列，不用写代码。模型用 Blender 脚本生成。</p></article>
         <article class="entry"><h3>关卡和难度</h3><ul><li>教学一一对应：每关一种新厨具对一种新食材，备菜界面能看到。</li><li>难度按“战力预算”排：8 关从 150 到 1400，每波多约 25%。</li><li>地图由简到繁：操作台第 1 关 3 块，每关多 1 块；自检脚本检查操作台不压路、彼此不挤、离路不太远。</li></ul></article>
-        <article class="entry"><h3>还没完成的</h3><ul><li>数值还是初值，等试玩反馈再平衡。</li><li>部分厨房摆设还是代码拼的方块，之后换成模型。</li></ul></article>
+        <article class="entry"><h3>沉淀成的 Skill</h3><p><b>塔防 Skill</b>：建在“对话做小游戏”之上，把这个项目的结构整理成现成框架：摇杆走位加按住付钱建塔、轮盘选塔、操作台种类、通用五数值和加成、按战力预算排波次、存档、测试机器人。加一种塔、一种敌人或一关，只要改表。美术沿用清新 low poly 风格 Skill。</p></article>
       </div></section>
     </div>
   </main>
@@ -1227,7 +1230,7 @@
           </div>
           <div class="project-copy">
             
-            <div class="ai-card-body"><p>把各项目中反复用到的做法提炼成方法库：开发原则、跨引擎方法（改动约束、验收、低面数美术预算），以及 18 个可复用 Skill，如模块化玩法方案、配置表设计、性能优化、重构前验收、Godot 对话做小游戏等。用“收件箱→整理”机制，让每个项目的经验持续沉淀，新项目可以直接复用。</p><h4>要解决的问题</h4><p>每个新项目、新对话，AI 都不知道我的习惯，同样的规则要讲很多遍；踩过的坑下个项目又会再踩。</p><h4>结构</h4><ul><li>原则：一页长期原则，比如先出方案再执行、按功能拆模块、可调的设计不写死、配置表是设计师的编辑层。</li><li>跨引擎方法：改动约束、检查方法、低面数美术预算、设计审查，每条注明来自哪个项目。</li><li>18 个 Skill：通用 11 个（配置表、性能优化、重构前验收、low poly 道具、色卡、概念图、海报、美术拆解等），Godot 小游戏 3 个，Murder Crow 4 个（协作规则、MVC 模板、代码审查、UI 风格）。</li><li>收件箱：任何项目的对话只管把新经验倒进收件箱，再统一整理成 Skill、方法或原则。</li></ul><div class="shots"><a href="img/review/skill-neon.jpg" target="_blank" rel="noopener"><img src="img/review/skill-neon.jpg" alt="霓虹灯用面片发光" loading="lazy" decoding="async"></a><a href="img/review/skill-banana.jpg" target="_blank" rel="noopener"><img src="img/review/skill-banana.jpg" alt="手持道具面数参考" loading="lazy" decoding="async"></a><a href="img/review/skill-wall.jpg" target="_blank" rel="noopener"><img src="img/review/skill-wall.jpg" alt="模块化墙体参考" loading="lazy" decoding="async"></a></div><h4>重点：对话做小游戏</h4><p>一句想法 → 很快能玩 → 按反馈一轮轮改，尽量省 token。Godot 模板自带流程、读表、手感、音效接口；每轮只读一页的 GAME.md 和要改的文件；一键自检让机器人玩完一局。下面两个小游戏就是用它做的。</p><h4>做得好的 / 下次改进</h4><ul><li>只从真实项目里提炼，规则都来自实际出过的问题，比如测试脚本读写了正在玩的存档、摆拍截图被当成真实画面。</li><li>每个 Skill 写清什么时候用、什么时候不用，避免互相抢着触发。</li><li>下次：给每个 Skill 加固定测试用例；把“想法到上架”拆成可替换的阶段。</li></ul></div>
+            <div class="ai-card-body"><p>把各项目中反复用到的做法提炼成方法库：开发原则、跨引擎方法（改动约束、验收、低面数美术预算），以及 18 个可复用 Skill，如模块化玩法方案、配置表设计、性能优化、重构前验收、Godot 对话做小游戏等。用“收件箱→整理”机制，让每个项目的经验持续沉淀，新项目可以直接复用。</p><h4>要解决的问题</h4><p>每个新项目、新对话，AI 都不知道我的习惯，同样的规则要讲很多遍；踩过的坑下个项目又会再踩。</p><h4>结构</h4><ul><li>原则：一页长期原则，比如先出方案再执行、按功能拆模块、可调的设计不写死、配置表是设计师的编辑层。</li><li>跨引擎方法：改动约束、检查方法、低面数美术预算、设计审查，每条注明来自哪个项目。</li><li>18 个 Skill：通用 11 个（配置表、性能优化、重构前验收、low poly 道具、色卡、概念图、海报、美术拆解等），Godot 小游戏 3 个，Murder Crow 4 个（协作规则、MVC 模板、代码审查、UI 风格）。</li><li>收件箱：任何项目的对话只管把新经验倒进收件箱，再统一整理成 Skill、方法或原则。</li></ul><div class="shots"><a href="img/review/skill-neon.jpg" target="_blank" rel="noopener"><img src="img/review/skill-neon.jpg" alt="霓虹灯用面片发光" loading="lazy" decoding="async"></a><a href="img/review/skill-banana.jpg" target="_blank" rel="noopener"><img src="img/review/skill-banana.jpg" alt="手持道具面数参考" loading="lazy" decoding="async"></a><a href="img/review/skill-wall.jpg" target="_blank" rel="noopener"><img src="img/review/skill-wall.jpg" alt="模块化墙体参考" loading="lazy" decoding="async"></a></div><h4>重点：对话做小游戏</h4><p>一句想法 → 很快能玩 → 按反馈一轮轮改，尽量省 token。Godot 模板自带流程、读表、手感、音效接口；每轮只读一页的 GAME.md 和要改的文件；一键自检让机器人玩完一局。下面两个小游戏就是用它做的。</p><h4>做得好的</h4><ul><li>只从真实项目里提炼，规则都来自实际出过的问题，比如测试脚本读写了正在玩的存档、摆拍截图被当成真实画面。</li><li>每个 Skill 写清什么时候用、什么时候不用，避免互相抢着触发。</li></ul></div>
             
           </div>
         </article>
