@@ -270,6 +270,8 @@
     <a class="wordmark" href="#home">XUQING YAN</a>
     <nav aria-label="页面导航">
       <a href="#home">首页</a>
+      <a href="#projects">项目经历</a>
+      <a href="https://gu0za.itch.io/" target="_blank" rel="noopener">itch.io</a>
       <!-- <a href="#resume">简历</a> 暂时关闭 -->
       <button id="theme-toggle" type="button" aria-pressed="false" hidden>日间模式</button>
     </nav>
@@ -479,41 +481,15 @@
     <div class="page-top"><a class="back-link" href="#home">返回首页</a><h1 tabindex="-1">项目经历</h1></div>
     <nav aria-label="项目分类">
       <ul class="filters">
-        <li><a data-filter="all" href="#projects">全部</a></li>
-        <li><a data-filter="steam" href="#projects/steam">Steam 上架</a></li>
         <li><a data-filter="itch" href="#projects/itch">itch 上架</a></li>
+        <li><a data-filter="steam" href="#projects/steam">Steam 上架</a></li>
         <li><a data-filter="web" href="#projects/web">网页小游戏</a></li>
         <li><a data-filter="board" href="#projects/board">桌游</a></li>
+        <li><a data-filter="all" href="#projects/all">全部</a></li>
       </ul>
     </nav>
     <div class="project-gallery">
       <div class="project-feed">
-        <section class="project-group" data-project-group="steam" aria-labelledby="group-steam">
-          <header class="project-group-heading">
-            <h2 id="group-steam">Steam 上架</h2>
-          </header>
-        <article class="project" id="project-yao" data-tags="steam" aria-labelledby="title-yao">
-          <div class="project-cover" style="--cover:#493a28"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1915510/e9bd4c56f88da596de468c52b648fcf878de3956/header.jpg" alt="降妖散记 项目画面" decoding="async" loading="lazy"></div>
-          <div class="project-copy">
-            <p class="meta">独立游戏 · Steam</p>
-            <h3 id="title-yao">降妖散记</h3>
-            <p>五人团队开发的国风卡组构筑游戏，Steam 销量超过 80,000 份。我负责幼龙角色「小雨」的牌组设计，以远古龙牌和法术牌组之间的切换表现角色特性。</p>
-            <p class="project-links"><a href="#work/yao">作品介绍页</a><a href="https://store.steampowered.com/app/1915510/">Steam 商店页</a></p>
-          </div>
-        </article>
-        <article class="project" id="project-ann" data-tags="steam" aria-labelledby="title-ann">
-          <div class="project-cover" style="aspect-ratio: 2480 / 1080; --cover:#522c53"><img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/cover.png" alt="Ann’s Parlor 作品集封面" width="2480" height="1080" decoding="async" loading="lazy"></div>
-          <div class="project-copy">
-            <p class="meta">独立游戏 · Steam</p>
-            <h3 id="title-ann">Ann’s Parlor</h3>
-            <p>女巫安在沉睡多年后回到小屋，通过水晶球为来访者解读命运，玩家的选择会改变他们的故事。</p>
-            <p class="project-links"><a href="#work/ann">作品介绍页</a><a href="https://store.steampowered.com/app/4140580/">Steam 商店页</a></p>
-            <details class="project-expander" data-work-detail="ann">
-              <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
-            </details>
-          </div>
-        </article>
-        </section>
         <section class="project-group" data-project-group="itch" aria-labelledby="group-itch">
           <header class="project-group-heading">
             <h2 id="group-itch">itch 上架</h2>
@@ -711,6 +687,32 @@
           </div>
         </article>
         </section>
+        <section class="project-group" data-project-group="steam" aria-labelledby="group-steam">
+          <header class="project-group-heading">
+            <h2 id="group-steam">Steam 上架</h2>
+          </header>
+        <article class="project" id="project-yao" data-tags="steam" aria-labelledby="title-yao">
+          <div class="project-cover" style="--cover:#493a28"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1915510/e9bd4c56f88da596de468c52b648fcf878de3956/header.jpg" alt="降妖散记 项目画面" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">独立游戏 · Steam</p>
+            <h3 id="title-yao">降妖散记</h3>
+            <p>五人团队开发的国风卡组构筑游戏，Steam 销量超过 80,000 份。我负责幼龙角色「小雨」的牌组设计，以远古龙牌和法术牌组之间的切换表现角色特性。</p>
+            <p class="project-links"><a href="#work/yao">作品介绍页</a><a href="https://store.steampowered.com/app/1915510/">Steam 商店页</a></p>
+          </div>
+        </article>
+        <article class="project" id="project-ann" data-tags="steam" aria-labelledby="title-ann">
+          <div class="project-cover" style="aspect-ratio: 2480 / 1080; --cover:#522c53"><img src="https://raw.githubusercontent.com/sunnyyan991/xuqing/171e809b422a84d79de1e221cb22fbf85872ff19/src/assets/works/03_Ann's%20Parlor/cover.png" alt="Ann’s Parlor 作品集封面" width="2480" height="1080" decoding="async" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="meta">独立游戏 · Steam</p>
+            <h3 id="title-ann">Ann’s Parlor</h3>
+            <p>女巫安在沉睡多年后回到小屋，通过水晶球为来访者解读命运，玩家的选择会改变他们的故事。</p>
+            <p class="project-links"><a href="#work/ann">作品介绍页</a><a href="https://store.steampowered.com/app/4140580/">Steam 商店页</a></p>
+            <details class="project-expander" data-work-detail="ann">
+              <summary><span class="expand-label">展开作品详情</span><span class="collapse-label">收起作品详情</span></summary>
+            </details>
+          </div>
+        </article>
+        </section>
         <section class="project-group" data-project-group="web" aria-labelledby="group-web">
           <header class="project-group-heading">
             <h2 id="group-web">网页小游戏</h2>
@@ -755,8 +757,6 @@
       <aside class="project-index" aria-labelledby="index-title">
         <h2 id="index-title">作品索引</h2>
         <ol>
-          <li data-project="yao"><button type="button" aria-controls="project-yao">降妖散记</button></li>
-          <li data-project="ann"><button type="button" aria-controls="project-ann">Ann’s Parlor</button></li>
           <li data-project="murdercrow"><button type="button" aria-controls="project-murdercrow">Murder Crow</button></li>
           <li data-project="maomao"><button type="button" aria-controls="project-maomao">MAOMAO</button></li>
           <li data-project="blue"><button type="button" aria-controls="project-blue">The Blue Unseen</button></li>
@@ -771,6 +771,8 @@
           <li data-project="delivery"><button type="button" aria-controls="project-delivery">Delivery Survival</button></li>
           <li data-project="computer"><button type="button" aria-controls="project-computer">我的电脑（绿化版）</button></li>
           <li data-project="seal"><button type="button" aria-controls="project-seal">Sliding Seal</button></li>
+          <li data-project="yao"><button type="button" aria-controls="project-yao">降妖散记</button></li>
+          <li data-project="ann"><button type="button" aria-controls="project-ann">Ann’s Parlor</button></li>
           <li data-project="floatingboat"><button type="button" aria-controls="project-floatingboat">漂浮的船</button></li>
           <li data-project="mousekitchen"><button type="button" aria-controls="project-mousekitchen">老鼠厨房</button></li>
           <li data-project="stellar"><button type="button" aria-controls="project-stellar">Stellar Aquarium</button></li>
@@ -1402,7 +1404,7 @@
       const [name, slug] = location.hash.slice(1).split('/');
       const viewName = name === 'work' ? `${name}/${slug}` : name;
       const selectedView = views.find(view => view.dataset.view === viewName) || views[0];
-      const requestedFilter = legacyFilters.get(slug) ?? slug;
+      const requestedFilter = legacyFilters.get(slug) ?? (name === 'projects' && !slug ? 'itch' : slug);
       const selectedFilter = name === 'projects' && filterLinks.some(link => link.dataset.filter === requestedFilter) ? requestedFilter : 'all';
       const viewChanged = activeView !== selectedView;
       const filterChanged = activeFilter !== selectedFilter;
