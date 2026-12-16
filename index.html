@@ -220,6 +220,15 @@
     .ai-card-body:empty { display: none; }
     .ai-card-body h4 { color: var(--text); }
     .ai-card-body ul { margin: 0; padding-inline-start: 1.2rem; }
+    h1[tabindex="-1"]:focus { outline: none; }
+    .played-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); gap: 1rem 1.5rem; }
+    .entries.played-list > * + * { margin-top: 0; padding-top: 0; border-top: 0; }
+    .played-list .entry { gap: .15rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+    @media (max-width: 46rem) {
+      .section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+      .played-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; }
+      .played-list h3 { font-size: .98rem; }
+    }
     .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr)); gap: .5rem; margin-top: .35rem; }
     .shots a { display: block; }
     .shots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--surface); }
@@ -449,8 +458,8 @@
       </div>
     </section>
     <section class="section">
-      <h2>其他常玩</h2>
-      <div class="entries">
+      <h2>部分爱玩游戏</h2>
+      <div class="entries played-list">
         <article class="entry"><h3>Brotato</h3><p class="meta">Steam 约 144 小时</p></article>
         <article class="entry"><h3>Counter-Strike 2</h3><p class="meta">Steam 约 124 小时</p></article>
         <article class="entry"><h3>Rusty’s Retirement</h3><p class="meta">Steam 约 119 小时</p></article>
