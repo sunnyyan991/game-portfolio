@@ -15,7 +15,7 @@
       }
     } catch {}
   </script>
-  <style>
+  <style id="detail-css" media="not all">
     :root {
       color-scheme: dark;
       --background: #222222;
@@ -264,8 +264,171 @@
       .summary-row { grid-template-columns: 1fr; row-gap: .2rem; }
     }
   </style>
-</head>
+<style id="landing-css">
+*{box-sizing:border-box}
+html{color-scheme:dark;--bg:#101113;--line:#303136;--ink:#f5f5f3;--muted:#aeafb9;--mint:#96f6d5;scroll-padding:30px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;padding:0}
+button:hover,a:hover,.active{color:var(--mint)}
+[hidden]{display:none!important}
+.wrap{width:min(88%,1280px);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.actions,.controls,.section,.row,.tabs,footer,.airow{display:flex;align-items:center}
+.bar{height:82px;gap:56px}
+.brand{font:bold 17px Arial;letter-spacing:.045em;gap:12px;margin-right:auto}
+.brand svg{color:var(--mint)}
+nav{gap:38px;color:#c6c7cf;font-size:15px}
+.itch{border:1px solid #57585b;border-radius:30px;padding:6px 18px;font-weight:600;font-size:15px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.24;letter-spacing:-.025em}
+p{color:#bebfc7;line-height:1.95}
+h1{font-size:clamp(46px,5.4vw,83px);margin:19px 0 14px}
+h2{font-size:clamp(26px,2.3vw,38px)}
+h3{font-size:clamp(21px,1.85vw,30px)}
+small,figcaption,footer{color:var(--muted);font-size:14px}
+.hero,.lead{display:grid;grid-template-columns:39fr 55fr;align-items:center;gap:6%;padding:clamp(52px,5.5vw,86px) 0}
+.hero{padding-bottom:clamp(44px,4.6vw,78px)}
+.bio{padding-bottom:29px}
+.label{color:var(--mint);font:600 13px/1.5 Consolas,monospace;letter-spacing:.105em;display:flex;align-items:center;gap:11px}
+.label:before{content:'';width:13px;height:13px;background:currentColor;clip-path:polygon(36% 0,64% 0,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0 64%,0 36%,36% 36%)}
+.bio h1{font-weight:700;letter-spacing:.02em}
+.bio h3{font-weight:500}
+.bio h3 span{color:var(--mint);padding:0 2px}
+.bio p,.lead p{margin:21px 0 29px;max-width:27em}
+.actions{gap:28px;font-size:15px;font-weight:600}
+.btn{display:inline-block;background:var(--mint);color:#10241f;border-radius:7px;padding:12px 22px}
+.btn:hover{background:#caffef;color:#10241f}
+img{display:block;width:100%;object-fit:cover}
+.heroImage,.cover{position:relative;display:block;overflow:hidden;border-radius:14px;background:#222}
+.heroImage img{aspect-ratio:1.65}
+.heroImage:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff21;border-radius:inherit;background:linear-gradient(transparent 66%,#000b)}
+.heroImage span{position:absolute;bottom:5%;left:5%;font:600 21px Arial;z-index:1}
+.heroImage small{color:var(--mint);font-size:20px}
+.controls{gap:12px;margin-top:16px;font:14px Consolas}
+.controls button:not(.dots button){border:1px solid #48494c;width:36px;height:36px;border-radius:50%;font:21px Arial}
+.controls em{color:#878b92;font-style:normal}
+.controls span{margin-right:8px}
+.dots{display:flex;margin-right:auto;gap:5px}
+.dots button{width:24px;height:32px;position:relative}
+.dots button:after{content:'';height:3px;background:#505155;display:block;border-radius:2px}
+.dots .on:after{background:var(--mint)}
+.section{padding:38px 0 27px;border-top:1px solid var(--line);justify-content:space-between}
+.section a{font-size:14px}
+.section i{font:italic 22px Georgia;color:#9496a0;letter-spacing:0;margin-left:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px;margin-bottom:65px}
+.cover img{aspect-ratio:1.85;transition:transform .4s}
+.card:hover img,.archive a:hover img{transform:scale(1.03)}
+.cover span{position:absolute;left:18px;top:18px;background:#111c;color:white;padding:5px 10px;border-radius:5px;font:15px Consolas}
+.row{margin:20px 0 6px;justify-content:space-between}
+.arrow{font:24px Arial;color:var(--mint)}
+.card p{margin-top:7px;color:#ddd}
+.job{display:grid;grid-template-columns:22% 27% 1fr;padding:32px 0;border-top:1px solid var(--line)}
+.job p,.airow p{margin-top:8px}
+footer.wrap{margin-top:80px;padding:32px 0 50px;border-top:1px solid var(--line);gap:25px;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(max-width:1000px){.wrap{width:91%}
+.hero{gap:4%;grid-template-columns:43fr 53fr}
+.bio p{font-size:15px}
+.heroImage img{aspect-ratio:1.32}
+.actions{gap:17px}
+.bar{gap:28px}
+nav{gap:25px}
+.archive{grid-template-columns:repeat(3,1fr)}
+.section i{font-size:18px}
+.lead{grid-template-columns:1fr 1fr}
+.job{grid-template-columns:23% 25% 1fr}
+}
+
+@media(max-width:760px){.wrap{width:89%}
+.bar{height:auto;flex-wrap:wrap;gap:15px;padding:18px 0 13px}
+.brand{font-size:15px}
+.brand svg{width:28px}
+.itch{order:1;font-size:13px}
+nav{order:2;flex-basis:100%;justify-content:space-between;font-size:14px}
+.hero,.lead,.reading,.job,.grid{grid-template-columns:1fr;gap:24px}
+.hero,.lead{padding:36px 0}
+.bio{padding:0}
+.bio p{margin:14px 0 18px}
+.heroImage img{aspect-ratio:1.6}
+.heroImage span{font-size:16px}
+.controls{margin-top:8px}
+.section{padding:25px 0 20px}
+.section i{display:block;font-size:16px;margin:4px 0 0}
+.grid{gap:34px;margin-bottom:35px}
+.archive{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.archive b{font-size:14px}
+.archive small{font-size:12px}
+.job{gap:8px}
+.airow{display:grid;gap:16px}
+.airow img{width:100%}
+.airow span{display:none}
+.reading aside{position:static;display:flex;flex-wrap:wrap;gap:12px}
+.reading aside h3,.reading label{width:100%;margin:0}
+.reading aside a{font-size:13px}
+.tabs{gap:6px}
+.tabs button{padding:7px 11px;font-size:13px}
+.intro{padding:38px 0 18px}
+.reading{padding-top:28px}
+.btn{padding:11px 16px}
+article p{font-size:16px}
+footer.wrap{gap:12px}
+footer span{width:100%}
+}
+
+.card:first-child .cover img{object-position:50% 10%}
+.card:first-child .cover span{top:auto;bottom:14px}
+
+.bio p{margin:17px 0 20px}
+.study{border-left:2px solid var(--mint);padding-left:15px;margin:0 0 26px}
+.study strong{font-size:clamp(15px,1.3vw,18px);font-weight:600}
+.study a{display:block;width:fit-content;color:var(--muted);font-size:14px;margin-top:3px}
+.study a:hover{color:var(--mint)}
+.study a:hover{text-decoration:underline;text-underline-offset:4px}
+
+
+
+#home-theme{font-size:24px;margin-left:-34px}
+
+html[data-theme=light]{color-scheme:light;--bg:white;--ink:#171b1a;--line:#ddd;--muted:#595959;--mint:#006a59}
+
+html[data-theme=light] :is(p,nav,.section i){color:#45494e}
+
+html[data-theme=light] .btn{color:white}
+
+html[data-theme=light] .heroImage{color:white}
+
+html[data-theme=light] .heroImage small{color:#96f6d5}
+
+@media(max-width:1000px){#home-theme{margin-left:-10px}
+}
+
+@media(max-width:760px){#home-theme{order:1;margin:0}
+.bar{gap:12px}
+}
+
+
+</style></head>
 <body id="top">
+<div id="landing"><header><div class="wrap bar"><a class="brand" href="#home"><svg width="35" height="32" viewBox="0 0 36 32" fill="currentColor" aria-hidden="true"><path d="M2 4h4v3h4v3h14V7h4V4h4v8h2v13h-4v3H6v-3H2z"/><path fill="#18181a" d="M9 15h4v6H9zm14 0h4v6h-4zm-7 6h4v3h-4z"/><path d="M16 0h3v3h3v2h-3v3h-3V5h-3V3h3z"/></svg>XUQING YAN</a><nav><a class="active" href="#home">首页</a><a href="#projects/all">作品</a><a href="#experience">经历</a><a href="#ai">AI 实践</a></nav><a class="itch" href="https://gu0za.itch.io/" target="_blank" rel="noopener">itch.io ↗</a><button id="home-theme" aria-label="切换日间模式">☼</button></div></header><main class="wrap"><section class="hero"><div class="bio"><div class="label">PORTFOLIO</div><h1 tabindex="-1">严旭晴</h1><p>8年游戏开发经历，熟悉独立游戏从立项到发行的完整流程。擅长玩法与系统设计，能独立制作原型，也能组织团队协作开发。善于结合玩家反馈调整设计，并运用 AI 改进开发流程。</p><div class="study"><strong>阿尔托大学 · 游戏设计与开发硕士在读</strong><a href="https://www.aalto.fi/en/news/aalto-universitys-art-design-ranked-9th-in-the-world" target="_blank" rel="noopener">2026 QS 艺术与设计学科　全球第 9 ↗</a></div><div class="actions"><a class="btn" href="#projects/all">浏览作品　↘</a><a href="#experience">工作经历　→</a></div></div><div id="home-gallery">
+<a class="heroImage" href="#work/maomao" ><img src="img/review/mm-tvwall.jpg" alt="MAOMAO" ><span>MAOMAO <small>↗</small></span></a>
+<a class="heroImage" href="#work/murdercrow" hidden><img src="https://img.itch.zone/aW1hZ2UvNTUxOTg0MS8zMzU2ODc5Ny5qcGc=/original/k57KTO.jpg" alt="Murder Crow" loading="lazy"><span>Murder Crow <small>↗</small></span></a>
+<a class="heroImage" href="#work/floatingboat" hidden><img src="img/games/fb-cover.jpg" alt="漂浮的船" loading="lazy"><span>漂浮的船 <small>↗</small></span></a>
+<a class="heroImage" href="#work/mousekitchen" hidden><img src="img/games/mk-cover.jpg" alt="老鼠厨房" loading="lazy"><span>老鼠厨房 <small>↗</small></span></a>
+<div class="controls"><div class="dots"><button aria-label="展示 MAOMAO" aria-pressed="true" class="on"></button><button aria-label="展示 Murder Crow" aria-pressed="false" class=""></button><button aria-label="展示 漂浮的船" aria-pressed="false" class=""></button><button aria-label="展示 老鼠厨房" aria-pressed="false" class=""></button></div><span aria-live="polite"><b id="slide-no">01</b> <em>/ 04</em></span><button aria-label="上一张" data-step="-1">←</button><button aria-label="下一张" data-step="1">→</button></div></div></section>
+<div class="section"><h2>精选作品 <i>Selected works</i></h2><a href="#projects/all">全部作品 ↗</a></div>
+<div class="grid">
+<a class="card" href="#work/murdercrow"><div class="cover"><img src="https://img.itch.zone/aW1nLzMzNTY4Nzg0LnBuZw==/original/pa%2FktF.png" alt="Murder Crow" loading="lazy"><span>01</span></div><div class="row"><h3>Murder Crow</h3><span class="arrow">↗</span></div><small>制作人 · 关卡与研发工具　 /　 开放世界冒险</small><p>为一座岛屿城市搭建关卡工具</p></a>
+<a class="card" href="#work/maomao"><div class="cover"><img src="https://img.itch.zone/aW1hZ2UvNTM2MTUwMC8zMjMwNjE4NC5qcGc=/original/pjry0c.jpg" alt="MAOMAO" loading="lazy"><span>02</span></div><div class="row"><h3>MAOMAO</h3><span class="arrow">↗</span></div><small>玩法设计 · 谱面工具　 /　 节奏游戏</small><p>一首歌，一个按键，四个猫咪舞台</p></a>
+<a class="card" href="#work/floatingboat"><div class="cover"><img src="img/games/fb-cover.jpg" alt="漂浮的船" loading="lazy"><span>03</span></div><div class="row"><h3>漂浮的船</h3><span class="arrow">↗</span></div><small>个人项目 · 体验设计　 /　 休闲探索</small><p>只靠一次拖拽，能在湖上玩多久？</p></a>
+<a class="card" href="#work/mousekitchen"><div class="cover"><img src="img/games/mk-cover.jpg" alt="老鼠厨房" loading="lazy"><span>04</span></div><div class="row"><h3>老鼠厨房</h3><span class="arrow">↗</span></div><small>个人项目 · 系统与关卡　 /　 塔防策略</small><p>让玩家自己决定什么时候开饭</p></a></div>
+<div class="section"><h2>工作经历 <i>Experience</i></h2><a href="#experience">查看详情 ↗</a></div>
+<a class="job" href="#experience"><small>2023.07 – 2025.02</small><h3>椰岛游戏</h3><b>《江南百景图》系统策划</b></a>
+<a class="job" href="#experience"><small>2023.01 – 2023.06</small><h3>MoGames</h3><b>《降妖散记》独立游戏开发</b></a>
+<a class="job" href="#experience"><small>2021.03 – 2022.12</small><h3>哔哩哔哩</h3><b>创新产品与游戏本地化策划</b></a>
+</main>
+<footer class="wrap"><span>严旭晴 · Xuqing Yan</span><a href="#profile">教育背景</a><a href="#playing">游戏经历</a><a href="#art">其他技能</a><a href="#top">回到顶部 ↑</a></footer></div>
+<div id="more-pages" hidden>
   <header class="site-header wrap">
     <a class="wordmark" href="#home">XUQING YAN</a>
     <nav aria-label="页面导航">
@@ -277,10 +440,10 @@
     </nav>
   </header>
 
-  <main class="wrap home-layout" id="view-home" data-view="home">
+  <main class="wrap home-layout" id="view-home" data-view="profile">
     <div class="home-intro">
       <h1 tabindex="-1">严旭晴</h1>
-      <p class="muted">8年游戏开发经历，熟悉独立游戏生态。有过独立游戏开发经历和团队组织能力，了解独立游戏的上架流程，熟练玩家研究与游戏设计理论。</p>
+      <p class="muted">8年游戏开发经历，熟悉独立游戏从立项到发行的完整流程。擅长玩法与系统设计，能独立制作原型，也能组织团队协作开发。善于结合玩家反馈调整设计，并运用 AI 改进开发流程。</p>
     </div>
 
     <div class="home-summary">
@@ -1344,12 +1507,32 @@
     <p>严旭晴 · Xuqing Yan</p>
     <a href="#home">首页</a>
   </footer>
-
+</div>
   <script>
     const root = document.documentElement;
     const toggle = document.getElementById('theme-toggle');
 
+    const landing = document.getElementById('landing');
+    const morePages = document.getElementById('more-pages');
+    const homeTheme = document.getElementById('home-theme');
+    homeTheme.addEventListener('click', () => toggle.click());
+    const slides = landing.querySelectorAll('.heroImage');
+    const dots = landing.querySelectorAll('.dots button');
+    let current = 0;
+    function showSlide(n) {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((el,i) => {
+        el.hidden = i !== current;
+        dots[i].classList.toggle('on', i === current);
+        dots[i].setAttribute('aria-pressed', String(i === current));
+      });
+      document.getElementById('slide-no').textContent = String(current + 1).padStart(2,'0');
+    }
+    dots.forEach((dot,i) => dot.addEventListener('click', () => showSlide(i)));
+    landing.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => showSlide(current + Number(button.dataset.step))));
     function syncThemeButton() {
+      homeTheme.textContent = root.dataset.theme === 'light' ? '☾' : '☼';
+      homeTheme.setAttribute('aria-label',root.dataset.theme === 'light' ? '切换夜间模式' : '切换日间模式');
       toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
     }
 
@@ -1379,7 +1562,7 @@
     let scrollFrame = 0;
 
     function updateIndex() {
-      if (gallery.hidden) return;
+      if (morePages.hidden || gallery.hidden) return;
       const visibleCards = cards.filter(card => !card.hidden);
       const checkpoint = mobile.matches ? index.getBoundingClientRect().bottom + 24 : innerHeight * 0.35;
       let active = visibleCards[0];
@@ -1403,7 +1586,18 @@
     function renderRoute(focusHeading = false) {
       const [name, slug] = location.hash.slice(1).split('/');
       const viewName = name === 'work' ? `${name}/${slug}` : name;
-      const selectedView = views.find(view => view.dataset.view === viewName) || views[0];
+      const selectedView = views.find(view => view.dataset.view === viewName);
+      landing.hidden = Boolean(selectedView);
+      morePages.hidden = !selectedView;
+      document.getElementById('landing-css').media = selectedView ? 'not all' : 'all';
+      document.getElementById('detail-css').media = selectedView ? 'all' : 'not all';
+      if (!selectedView) {
+        activeView = null;
+        document.title = '严旭晴 Xuqing Yan · 游戏作品集';
+        window.scrollTo(0,0);
+        if (focusHeading) landing.querySelector('h1').focus({preventScroll:true});
+        return;
+      }
       const requestedFilter = legacyFilters.get(slug) ?? (name === 'projects' && !slug ? 'itch' : slug);
       const selectedFilter = name === 'projects' && filterLinks.some(link => link.dataset.filter === requestedFilter) ? requestedFilter : 'all';
       const viewChanged = activeView !== selectedView;
@@ -1450,7 +1644,7 @@
       });
     }
     window.addEventListener('scroll', () => {
-      if (scrollFrame || gallery.hidden) return;
+      if (morePages.hidden || scrollFrame || gallery.hidden) return;
       scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; updateIndex(); });
     }, {passive: true});
     window.addEventListener('resize', updateIndex);
